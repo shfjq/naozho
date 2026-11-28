@@ -1,0 +1,43 @@
+{
+  "environment": "Robolectric API35 native graphics (not CPDAY10)",
+  "suites": [
+    {
+      "suite": "com.naozho.clock.mode.ClockFrameHandoffTest",
+      "tests": 4,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.mode.RetainedClockWindowTest",
+      "tests": 1,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.ui.ClockRotationLifecycleTest",
+      "tests": 2,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.ui.ClockRotationTest",
+      "tests": 4,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.ui.ClockScreenshotTest",
+      "tests": 1,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.ui.TapExitCounterTest",
+      "tests": 5,
+      "failures": 0,
+      "skipped": 0
+    }
+  ],
+  "module_identity_assertions": 46,
+  "device_tests": "pending"
+}

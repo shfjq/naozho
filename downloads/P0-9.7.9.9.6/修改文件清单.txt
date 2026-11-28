@@ -1,0 +1,17 @@
+app/build.gradle.kts
+app/src/main/AndroidManifest.xml
+app/src/main/java/com/naozho/clock/ui/ClockRotation.kt
+app/src/main/java/com/naozho/clock/ui/ClockScreen.kt
+app/src/test/java/com/naozho/clock/ui/ClockRotationLifecycleTest.kt
+app/src/test/java/com/naozho/clock/ui/ClockRotationTest.kt
+app/src/test/java/com/naozho/clock/ui/ClockScreenshotTest.kt
+app/src/testDevelopment/java/com/naozho/clock/mode/RetainedClockWindowTest.kt
+docs/P0-9.7.9.9.6/安装与回滚.md
+docs/P0-9.7.9.9.6/验证报告.md
+kernelsu/naozho_wake/README.md
+kernelsu/naozho_wake/build.py
+kernelsu/naozho_wake/module/clock-identities.tsv
+kernelsu/naozho_wake/module/module.prop
+kernelsu/naozho_wake/src/com/naozho/power/WakeApkIdentity.java
+kernelsu/naozho_wake/test_system_facts.py
+kernelsu/naozho_wake/tests/WakeApkIdentityTest.java

@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>念晴钟面旋转前后对照</title>
+<style>body{font:16px system-ui;background:#f4f6f7;color:#18242b;margin:24px}main{display:flex;flex-wrap:wrap;gap:20px}figure{margin:0;flex:1;min-width:260px;max-width:720px}img{width:100%;height:auto;display:block}figcaption{padding:12px 0}p{max-width:1100px;line-height:1.6}</style>
+<h1>念晴钟面 · 固定顺时针90°</h1><p>两图均来自同一离线Robolectric API35原生渲染环境，720×720，使用固定公开样本。左图实际运行0.6.25源码，右图实际运行0.6.26源码；不是CPDAY10真机截图，也不是天气实况。未更改钟面风格、字体和数据结构。</p>
+<main><figure><img src="clock-before.png" alt="旧版正向钟面"><figcaption>修改前：0.6.25-dev /40</figcaption></figure><figure><img src="clock-after-90cw.png" alt="新版整体顺时针90度钟面"><figcaption>修改后：0.6.26-dev /41，手机按外壳方向横放时阅读。</figcaption></figure></main>
+<p>正式设置页和退出确认框保持原方向。图像用于审查布局；真实触摸、ROM方向策略及重启后方向仍由DSH在批准部署后验收。</p></html>
