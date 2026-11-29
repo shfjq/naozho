@@ -1,0 +1,11 @@
+{
+  "packageName": "com.naozho.clock",
+  "versionName": "0.6.30-dev",
+  "versionCode": 45,
+  "size": 11639466,
+  "sha256": "e14e46193c78a369598bae7920c6643ef712af628211c4c1436f133b009e8959",
+  "certificate_sha256": "801bc9dd5ea1144377f8e4520e1bb8bf6950e9e8d22733bba0465076df1c9578",
+  "v2_verified": true,
+  "source_commit": "af04b4b8c37cf76979c18166f221427c8acba707",
+  "root_module_modified": false
+}

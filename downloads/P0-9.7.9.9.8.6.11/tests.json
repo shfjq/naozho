@@ -1,0 +1,35 @@
+{
+  "suites": [
+    {
+      "name": "com.naozho.clock.alarm.AlarmRepositoryTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.naozho.clock.alarm.AndroidAlarmSchedulerTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.naozho.clock.alarm.AlarmRingControlsTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.naozho.clock.alarm.AlarmTimesTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "tests": 23,
+  "failures": 0,
+  "phone_tested": false
+}

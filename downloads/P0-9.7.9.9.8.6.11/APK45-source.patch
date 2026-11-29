@@ -1,0 +1,203 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -13,8 +13,8 @@
+         applicationId = "com.naozho.clock"
+         minSdk = 23
+         targetSdk = 35
+-        versionCode = 44
+-        versionName = "0.6.29"
++        versionCode = 45
++        versionName = "0.6.30"
+     }
+ 
+     buildTypes {
+diff --git a/app/src/main/java/com/naozho/clock/alarm/AlarmRingState.kt b/app/src/main/java/com/naozho/clock/alarm/AlarmRingState.kt
+--- a/app/src/main/java/com/naozho/clock/alarm/AlarmRingState.kt
++++ b/app/src/main/java/com/naozho/clock/alarm/AlarmRingState.kt
+@@ -11,26 +11,48 @@
+  * Private marker of the alarm playback that is actually audible. The root audio agent reads
+  * it through `run-as com.naozho.clock` and authorizes only the playback named here. The file
+  * grants nothing beyond the app's own ringtone and stores no secret.
++ *
++ * APK 45 handshake (alarm priority preserved):
++ *  1. player is prepared; its real audio session id is written with phase=prepared;
++ *  2. root registers Mix A + Mix B excluding this session and writes files/audio-policy.ready;
++ *  3. this service starts playback only after READY, or after a bounded timeout so a failed
++ *     root policy can never suppress the user's alarm;
++ *  4. phase=started is written only after player.start() and the session is re-verified.
+  */
+ internal object AlarmRingState {
+     const val NAME = "alarm-ring.state"
++    const val ACK_NAME = "audio-policy.ready"
++    const val FAIL_NAME = "audio-policy.failed"
+     private const val TEMPORARY = "alarm-ring.state.tmp"
+     private const val TAG = "NaozhoAlarm"
++    private const val HANDSHAKE_TIMEOUT_MS = 450L
++
++    enum class Policy { READY, FAILED, TIMEOUT, UNAVAILABLE }
+ 
+     fun newRingId(): String = UUID.randomUUID().toString()
+ 
+-    /**
+-     * Atomically publishes or refreshes the marker for [ringId]. Reusing the ring id with a
+-     * replacement MediaPlayer rewrites [sessionId] so root follows the player that is playing.
+-     * Returns false when the private file could not be replaced.
+-     */
+-    fun begin(context: Context, planId: String, sessionId: Int, ringId: String): Boolean {
+-        val text = buildString(160) {
++    /** Publishes phase=prepared with the prepared player's real session; no autoplay. */
++    fun prepare(context: Context, planId: String, sessionId: Int, ringId: String): Boolean =
++        write(context, planId, sessionId, ringId, "prepared")
++
++    /** Publishes phase=started after player.start(); actual session must be the authorized one. */
++    fun started(context: Context, planId: String, sessionId: Int, ringId: String): Boolean =
++        write(context, planId, sessionId, ringId, "started")
++
++    private fun write(
++        context: Context,
++        planId: String,
++        sessionId: Int,
++        ringId: String,
++        phase: String,
++    ): Boolean {
++        val text = buildString(192) {
+             append("ring_id=").append(field(ringId)).append('\n')
+             append("plan_id=").append(field(planId)).append('\n')
+             append("started_at=").append(SystemClock.elapsedRealtime()).append('\n')
+             append("boot_id=").append(field(bootId())).append('\n')
+             append("session_id=").append(if (sessionId > 0) sessionId else -1).append('\n')
++            append("phase=").append(phase).append('\n')
+             append("app_uid=").append(Process.myUid()).append('\n')
+         }
+         val target = File(context.filesDir, NAME)
+@@ -55,6 +77,57 @@
+     }
+ 
+     /**
++     * Waits for root to answer the prepared marker with files/audio-policy.ready.
++     * READY requires the same ring id and the same session; anything else is a bounded
++     * failure so the alarm still starts.
++     */
++    suspend fun awaitPolicy(
++        context: Context,
++        ringId: String,
++        sessionId: Int,
++        timeoutMs: Long = HANDSHAKE_TIMEOUT_MS,
++    ): Policy {
++        val ack = File(context.filesDir, ACK_NAME)
++        val failed = File(context.filesDir, FAIL_NAME)
++        val deadline = SystemClock.elapsedRealtime() + timeoutMs
++        while (SystemClock.elapsedRealtime() < deadline) {
++            val failure = runCatching { failed.readLines() }.getOrNull()
++            if (failure != null && matches(failure, ringId, sessionId)) return Policy.FAILED
++            val lines = runCatching { ack.readLines() }.getOrNull()
++            if (lines != null) {
++                val recorded = lines.firstOrNull { it.startsWith("session_id=") }
++                    ?.substringAfter('=')?.toIntOrNull() ?: -1
++                val ready = lines.any { it == "state=READY" }
++                if (recorded == sessionId && ready && matches(lines, ringId, sessionId)) {
++                    return Policy.READY
++                }
++            }
++            kotlinx.coroutines.delay(15)
++        }
++        return Policy.TIMEOUT
++    }
++
++    fun markPolicyFailed(context: Context, ringId: String, sessionId: Int, reason: String) {
++        runCatching {
++            File(context.filesDir, FAIL_NAME).writeText(
++                buildString(128) {
++                    append("state=FAILED\n")
++                    append("ring_id=").append(field(ringId)).append('\n')
++                    append("session_id=").append(sessionId).append('\n')
++                    append("reason=").append(field(reason)).append('\n')
++                },
++            )
++        }
++    }
++
++    private fun matches(lines: List<String>, ringId: String, sessionId: Int): Boolean {
++        val ring = lines.firstOrNull { it.startsWith("ring_id=") }?.substringAfter('=') ?: return false
++        val session = lines.firstOrNull { it.startsWith("session_id=") }
++            ?.substringAfter('=')?.toIntOrNull() ?: -1
++        return ring == ringId && session == sessionId
++    }
++
++    /**
+      * Removes the marker for a stop, dismissal, timeout, playback failure or service
+      * teardown. When [ringId] is known, a newer ring's marker is left untouched.
+      */
+@@ -64,6 +137,8 @@
+         runCatching {
+             target.delete()
+             File(context.filesDir, TEMPORARY).delete()
++            File(context.filesDir, ACK_NAME).delete()
++            File(context.filesDir, FAIL_NAME).delete()
+         }
+     }
+ 
+@@ -76,4 +151,4 @@
+     }.getOrDefault("")
+ 
+     private fun field(value: String): String = value.filter { it != '\n' && it != '\r' }.take(128)
+-}
++}
+\ No newline at end of file
+diff --git a/app/src/main/java/com/naozho/clock/alarm/AlarmSounds.kt b/app/src/main/java/com/naozho/clock/alarm/AlarmSounds.kt
+--- a/app/src/main/java/com/naozho/clock/alarm/AlarmSounds.kt
++++ b/app/src/main/java/com/naozho/clock/alarm/AlarmSounds.kt
+@@ -105,6 +105,9 @@
+         const val START_VOLUME = 0.15f
+         private const val MAX_BYTES = 20 * 1024 * 1024
+ 
++        /** Session of the prepared player; call before start() for the root handshake. */
++        fun preparedSession(player: MediaPlayer?): Int = sessionId(player)
++
+         /** Session of the prepared player; -1 when the platform has not assigned one. */
+         fun sessionId(player: MediaPlayer?): Int {
+             val session = player?.let { runCatching { it.audioSessionId }.getOrDefault(-1) } ?: -1
+diff --git a/app/src/main/java/com/naozho/clock/alarm/AlarmRingService.kt b/app/src/main/java/com/naozho/clock/alarm/AlarmRingService.kt
+--- a/app/src/main/java/com/naozho/clock/alarm/AlarmRingService.kt
++++ b/app/src/main/java/com/naozho/clock/alarm/AlarmRingService.kt
+@@ -119,16 +119,38 @@
+ 
+     /** Returns true when playback lasted until the ringing window expired. */
+     private suspend fun play(player: MediaPlayer, planId: String, ringId: String, ramp: Boolean, duration: Long): Boolean {
++        // APK 45: authorize the real prepared session before start(). Root answers through
++        // audio-policy.ready; a missing/failed answer never suppresses the alarm.
++        val prepared = AlarmSounds.preparedSession(player)
++        if (prepared > 0 && AlarmRingState.prepare(this, planId, prepared, ringId)) {
++            val policy = AlarmRingState.awaitPolicy(this, ringId, prepared)
++            if (policy != AlarmRingState.Policy.READY) {
++                AlarmRingState.markPolicyFailed(this, ringId, prepared, policy.name.lowercase())
++                app.repository.audit(planId, "audio_policy_${policy.name.lowercase()}", System.currentTimeMillis())
++            }
++        } else if (prepared <= 0) {
++            app.repository.audit(planId, "audio_policy_no_session", System.currentTimeMillis())
++        } else {
++            app.repository.audit(planId, "audio_policy_state_failed", System.currentTimeMillis())
++        }
++
+         val error = CompletableDeferred<Unit>()
+         player.setOnErrorListener { _, _, _ -> error.complete(Unit); true }
+         try {
+             player.start()
+         } catch (exception: RuntimeException) {
+             Log.w("NaozhoAlarm", "Unable to start audio", exception)
++            AlarmRingState.clear(this, ringId)
+             return false
+         }
++        val actual = AlarmSounds.sessionId(player)
++        if (prepared > 0 && actual > 0 && actual != prepared) {
++            // Should never happen on this platform; never claim the old session is authorized.
++            app.repository.audit(planId, "audio_session_mismatch", System.currentTimeMillis())
++            AlarmRingState.markPolicyFailed(this, ringId, actual, "session_mismatch")
++        }
+         // Publish only after playback really started. A fallback player rewrites the session.
+-        if (!AlarmRingState.begin(this, planId, AlarmSounds.sessionId(player), ringId)) {
++        if (actual > 0 && !AlarmRingState.started(this, planId, actual, ringId)) {
+             Log.w("NaozhoAlarm", "Alarm ring state not published")
+         }
+         return withTimeoutOrNull(duration) {
