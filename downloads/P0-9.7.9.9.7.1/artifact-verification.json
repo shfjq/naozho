@@ -1,0 +1,28 @@
+{
+  "module": "1.6.1/18",
+  "changed_archive_entries": [
+    "module.prop",
+    "wake.jar"
+  ],
+  "weather_sha256": "06421a91ee35172c4a2a18896e1af9d69622bf4cec5808959f8a5e8b674890bf",
+  "identity_table_byte_identical": true,
+  "identity_versions": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "rotation_jar_byte_identical": true,
+  "all_scripts_byte_identical": true,
+  "APK_rebuilt": false,
+  "APK_43_sha256": "bb19d964b913848104e0dcbb236166f09fd3d4e083df6c38253fa3d20c198367",
+  "production_assertions": 86,
+  "existing_decor_assertions": 53,
+  "private_snapshot_replay": "PENDING_10-window-visible-raw.txt",
+  "phone_validation": "NOT_RUN"
+}

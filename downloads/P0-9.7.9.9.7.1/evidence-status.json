@@ -1,0 +1,29 @@
+{
+  "verified_uploaded_files": [
+    {
+      "file": "README-P0-9.7.9.9.7.md",
+      "bytes": 21623,
+      "sha256": "b98c9e1eb636a407c208823802170c5c748ea14f35cb178978cff55db50b30e5",
+      "matches_user_manifest": true
+    },
+    {
+      "file": "23-probe-wechat-final.txt",
+      "bytes": 4415,
+      "sha256": "dfc56b3a64018261444b26f3a5fcf1f6e04303338b5d74d245087086e69af177",
+      "matches_user_manifest": true
+    },
+    {
+      "file": "13-cycle-live-v2.txt",
+      "bytes": 224674,
+      "sha256": "3ae40830c8fbe923991cc477b1ea67f692c98d1fb16395caffa5fd5a72bd69ad",
+      "matches_user_manifest": true
+    }
+  ],
+  "manifest_sha256": "8b512ef0886dea9c9f393def5652b51530fcc1d6c3ce972559e8c60e9ff2a173",
+  "original_snapshot": "10-window-visible-raw.txt NOT_RECEIVED",
+  "original_probe_source": "tools/probe3/Probe.java NOT_RECEIVED",
+  "reported_old_classifier_region": "default_frame",
+  "private_history_replay_completed": false,
+  "phone_validation": "NOT_RUN",
+  "raw_files_published": false
+}

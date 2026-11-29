@@ -1,0 +1,91 @@
+Note: /tmp/naozho-9798-app/kernelsu/naozho_wake/src/com/naozho/power/RotationDaemon.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+PASS six-window synthetic model
+PASS reported 30x110 geometry, synthetic explicit region veto
+PASS reported 30x110 geometry, synthetic explicit region classification
+PASS reported 30x110 geometry, synthetic explicit region passive
+PASS reported 30x110 geometry, synthetic explicit region app
+PASS numeric public flags veto
+PASS numeric public flags classification
+PASS numeric public flags passive
+PASS numeric public flags app
+PASS private NOT_FOCUSABLE is not a public capability
+PASS application overlay veto
+PASS application overlay classification
+PASS application overlay passive
+PASS application overlay app
+PASS trusted platform veto
+PASS trusted platform classification
+PASS trusted platform passive
+PASS trusted platform app
+PASS no title allowlist veto
+PASS no title allowlist classification
+PASS no title allowlist passive
+PASS no title allowlist app
+PASS explicit empty input region veto
+PASS explicit empty input region classification
+PASS explicit empty input region passive
+PASS explicit empty input region app
+PASS exact 2 percent veto
+PASS exact 2 percent classification
+PASS exact 2 percent passive
+PASS exact 2 percent app
+PASS firmware-proven complete default frame veto
+PASS firmware-proven complete default frame classification
+PASS firmware-proven complete default frame passive
+PASS firmware-proven complete default frame app
+PASS default proof explicit diagnostics
+PASS missing default proof prefix
+PASS missing default proof suffix
+PASS malformed default proof
+PASS reversed default proof
+PASS pending input defeats proof
+PASS out-of-frame actual region defeats proof
+PASS duplicate default prefix
+PASS focusable alert
+PASS focusable application overlay
+PASS full screen
+PASS third party even with trusted-overlay flag
+PASS wrong platform UID
+PASS unknown owner
+PASS non system-user UID
+PASS unknown UID
+PASS passive UID flows into existing PM confirmation
+PASS matching actual SystemUI UID accepted
+PASS wrong actual SystemUI UID remains refused
+PASS protected flags NOT_FOCUSABLE SHOW_WHEN_LOCKED
+PASS protected flags NOT_FOCUSABLE TURN_SCREEN_ON
+PASS protected flags NOT_FOCUSABLE DISMISS_KEYGUARD
+PASS protected flags NOT_FOCUSABLE SECURE
+PASS protected flags 0x00080008
+PASS above 2 percent
+PASS geometry missing
+PASS geometry outside display
+PASS zero width
+PASS missing custom input region
+PASS default frame is not actual region evidence
+PASS out of frame input interception
+PASS second input piece outside
+PASS malformed input region
+PASS pending input region
+PASS duplicate input region
+PASS different display
+PASS different user
+PASS not actively visible
+PASS obscured
+PASS missing flags
+PASS original protected type NOTIFICATION_SHADE
+PASS original protected type INPUT_METHOD
+PASS original protected type SYSTEM_DIALOG
+PASS original protected type KEYGUARD_DIALOG
+PASS original protected type SYSTEM_ERROR
+PASS notification shade name protected
+PASS control center name protected
+PASS focused overlay stays rejected
+PASS unknown focus stays rejected
+PASS snapshot truncation stays rejected
+PASS daily path not expanded
+PASS diagnostics do not leak title
+synthetic positive row=type=SYSTEM_ALERT owner=com.android.systemui visible=true onscreen=true surface=true focus=false focusable=false touchable=true obscured=false edge=true class=decor class_reason=verified_passive_overlay parser_source=flags_line_names field_missing=none focusable_parse_status=parsed touchable_parse_status=parsed geometry_valid=true touch_region=in_frame touch_region_evidence=explicit_region collector_command=dumpsys_window_-a_visible collector_source=wms_visible window_block_index=0 flags_line_found=true flags_parse_status=parsed flags_source=flags_line_names flags_value_count=1 flags_line_number=7 attrs_brace_depth=0 attrs_parse_status=balanced parser_error=none actual_blocker=false
+synthetic app row=type=BASE_APPLICATION owner=com.tencent.mm visible=true onscreen=true surface=true focus=true focusable=true touchable=true obscured=false edge=false class=app class_reason=focused_application parser_source=flags_line_names field_missing=none focusable_parse_status=parsed touchable_parse_status=parsed geometry_valid=true touch_region=in_frame collector_command=dumpsys_window_-a_visible collector_source=wms_visible window_block_index=1 flags_line_found=true flags_parse_status=parsed flags_source=flags_line_names flags_value_count=1 flags_line_number=20 attrs_brace_depth=0 attrs_parse_status=balanced parser_error=none actual_blocker=false
+passive overlay production assertions passed=86

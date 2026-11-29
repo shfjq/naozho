@@ -1,0 +1,39 @@
+{
+  "services_sha256": "70fa04e1e51c4008078cdc7fd6c1cc041769e39bd3cce99712ce1d374d81f468",
+  "methods": [
+    {
+      "method": "WindowState.dump(PrintWriter,String,boolean)",
+      "dex": "services.jar/classes3.dex",
+      "evidence": [
+        "02f8: dumpAll guard",
+        "0327..032d: omit touch section iff mTouchableInsets==0 and !mGivenInsetsPending",
+        "032f..036e: otherwise print mode and getTouchableRegion",
+        "0371..0389: full configuration follows conditional section"
+      ]
+    },
+    {
+      "method": "WindowState.getTouchableRegion(Region)",
+      "dex": "services.jar/classes3.dex",
+      "evidence": [
+        "FRAME uses mWindowFrames.mFrame",
+        "cropRegionToRootTaskBoundsIfNeeded and subtractTouchExcludeRegionIfNeeded only shrink"
+      ]
+    },
+    {
+      "method": "WindowState.getSurfaceTouchableRegion(Region,LayoutParams)",
+      "dex": "services.jar/classes3.dex",
+      "evidence": [
+        "isModal selects expanded display region",
+        "non-modal calls getTouchableRegion"
+      ]
+    },
+    {
+      "method": "WindowManager.LayoutParams.isModal()",
+      "dex": "framework.jar/classes4.dex",
+      "evidence": [
+        "(flags & 40)==0; 40=0x28; NOT_FOCUSABLE=8 implies false"
+      ]
+    }
+  ],
+  "runtime_firmware_binding": "existing WakeBoard.init -> Board.verifyFramework unchanged"
+}

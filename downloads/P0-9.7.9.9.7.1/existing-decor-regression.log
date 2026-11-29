@@ -1,0 +1,54 @@
+PASS supplied unknown values alone block both bars
+PASS incomplete successful prefix cannot stand in for full snapshot
+PASS DSH six windows resolved; 4 decorations and no blockers
+PASS actual Freeme foreground
+PASS privacy: no window identities in rows
+PASS numeric and symbolic public flags NOT_FOCUSABLE HARDWARE_ACCELERATED
+PASS numeric and symbolic public flags FLAG_NOT_FOCUSABLE | FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS
+PASS numeric and symbolic public flags 0x80000008
+PASS numeric and symbolic public flags 8
+PASS numeric and symbolic public flags f0000008
+PASS numeric and symbolic public flags -2147483640
+PASS numeric and symbolic public flags NOT_FOCUSABLE, 0x80000000
+PASS inline public flags separate from private flags
+PASS invalid/secure/ambiguous flag input 0x2008
+PASS invalid/secure/ambiguous flag input 8200
+PASS invalid/secure/ambiguous flag input 
+PASS invalid/secure/ambiguous flag input PRIVATE_VENDOR_TOKEN
+PASS invalid/secure/ambiguous flag input 0x800000000
+PASS invalid/secure/ambiguous flag input NOT_FOCUSABLE |
+PASS unknown same-type panel
+PASS touchable decor rejected
+PASS obscured decor rejected
+PASS wrong user
+PASS wrong display
+PASS wrong decor owner
+PASS fullscreen overlay
+PASS floating bar
+PASS missing obscured state
+PASS missing public flags
+PASS duplicate public flag field
+PASS missing visibility field
+PASS touchable status bar bounded region
+PASS touchable status bar bounded region
+PASS touchable status bar bounded region
+PASS required region missing
+PASS touchable region covers app
+PASS unsupported region
+PASS pending insets
+PASS special surface NOTIFICATION_SHADE
+PASS special surface STATUS_BAR_SUB_PANEL
+PASS special surface INPUT_METHOD
+PASS special surface SYSTEM_DIALOG
+PASS special surface APPLICATION_ATTACHED_DIALOG
+PASS special surface KEYGUARD_DIALOG
+PASS special surface BASE_APPLICATION
+PASS special surface SYSTEM_ERROR
+PASS truncated header rejected
+PASS unstable focus sends zero
+PASS stable Freeme exactly once 2
+PASS stable Freeme exactly once 3
+PASS stable Freeme exactly once 4
+PASS stable Freeme exactly once 5
+PASS stable Freeme exactly once 6
+Freeme JVM cases 53

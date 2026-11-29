@@ -1,0 +1,536 @@
+diff --git "a/docs/P0-9.7.9.9.7.1/DSH\345\256\211\350\243\205\351\252\214\346\224\266\345\233\236\346\273\232.md" "b/docs/P0-9.7.9.9.7.1/DSH\345\256\211\350\243\205\351\252\214\346\224\266\345\233\236\346\273\232.md"
+new file mode 100644
+index 0000000..1f14fe8
+--- /dev/null
++++ "b/docs/P0-9.7.9.9.7.1/DSH\345\256\211\350\243\205\351\252\214\346\224\266\345\233\236\346\273\232.md"
+@@ -0,0 +1,48 @@
++# DSH定向回放、部署与回滚
++
++## 当前门槛
++
++本包为审查候选，暂不安装：先补齐DSH已保存的 `10-window-visible-raw.txt`（清单SHA为cdf364e9fcf2ea37c86e2ef915ecaf955211c15f7e4d75e16baa7cae5f7e8efd），完成确定性回放。无需重新开机或采集；不要用23号探针输出/13号时间线替代原始输入。
++
++DSH可直接补传原文件，由Codex完成回放。也可在已有JRE11+电脑运行预编译工具，不需编写或编译代码、不使用ADB：
++
++```powershell
++Get-FileHash .\10-window-visible-raw.txt -Algorithm SHA256
++java -jar .\classifier-before-1.6.0.jar .\10-window-visible-raw.txt 63f219 > .\replay-before-private.txt
++java -jar .\classifier-after-1.6.1.jar .\10-window-visible-raw.txt 63f219 > .\replay-after-private.txt
++```
++
++预期旧版additional_visible_window，新版VETO=null且小浮层decor/verified_passive_overlay，微信app/focused_application。若仍拒绝，保留原输出交Codex定位，不修改原件、不删除窗口块、不再触发实体唤醒。日志只在本地保存，不能直接上传公开GitHub。
++
++不传文件参数运行工具会使用明确标记的合成6窗模型；它不能算实际快照回放。JAR仅电脑使用，不上传手机，不用app_process执行。
++
++## 获批准后的部署
++
++1. 校验候选、回滚模块与SHA清单。APK继续原43，不安装/卸载APK、不清数据。
++2. 按现有七连击确认退出流程进入NONE+正常Android；核对包名/version43、实际UID、Owner精确组件、Enforcing及原模块版本。记录原模块启用状态。保持Root方向守护关闭，本轮不改方向。
++3. 停止原wake观察器：`adb shell su -c "sh /data/adb/modules/naozho_wake/stop.sh"`。不要动天气调度、naozho_boot、ADB-Enabler或其他模块。
++4. 用KernelSU管理器安装naozho_wake-1.6.1.zip，按已验证的模块更新流程生效；若需要重启，只执行获批准的那次。不覆盖单个wake.jar做非正式热更新。
++5. 确认1.6.1/18，按原Action启用一次wake观察器；新功能没有新配置项。确认唯一观察进程、APK43身份正常，weather.sh/身份表/rotation.jar与旧版一致。不启用power_daily或Root方向补偿。
++
++## 只做一次微信定向验收
++
++1. 打开微信真实正常聊天页，不使用浏览器或SplashActivity替代。核对真正前台及对应窗口。
++2. 记录小浮层是否实际存在。手动按电源键息屏、再正常唤醒一次。
++3. 检查Guard1、正式RETURN和COMMIT各一次、Root ATM、真实时钟焦点、LOCKED+80、唯一允许包com.naozho.clock，以及真实触摸。
++4. 核对微信Task保留。确认现有开发退出正常。
++5. 若本轮浮层未出现，如实记录“完整链路通过，但未现场复现浮层”；历史真实快照回放单列，不能合并冒充现场浮层通过。
++6. 若失败，立即停止，只定位实际失败阶段，不重复唤醒、不重复浏览器测试。focus_id_unknown保留独立记录，本候选未修复它。
++
++原流程可能在Guard1之前记录RETURN_PENDING_AT；它不是正式投递。不得为迎合时间线而重排既有业务，正式发送次数以原RETURN/COMMIT投递记录核对。
++
++## 停用与回滚
++
++- 停wake：使用原stop.sh。分类修复没有新守护进程、权限或配置文件。
++- 当前Root方向守护原本为关闭；保持原状态。如果实际被启用，应先按其原手册rotation.sh disable/recover并确认恢复，再禁用/卸载整个模块，防止方向租约遗留。
++- 用KernelSU管理器覆盖回滚为naozho_wake-1.6.0-rollback.zip，按已验证流程生效及恢复原启用状态。APK43与其身份完全兼容，不需要卸载或降级APK。
++- 不删除应用数据、天气缓存或Owner；不修改SELinux、系统分区、系统旋转设置或计时。
++- 原模块完整SHA：d37a142b4bd6012fc9fe33dfb43419fca2abdbc22788795e34d3983a54e068a2。
++
++## 本轮真实验收状态
++
++尚未部署1.6.1；没有1.6.1微信真机验收日志、触摸或返回通过证据。完成后由DSH保存：浮层是否出现、Guard1分类、RETURN/COMMIT次数、真实焦点、LOCKED/80/允许包、触摸和Task保留结果。不要以仅发送成功替代完整验收。
+diff --git a/docs/P0-9.7.9.9.7.1/README.md b/docs/P0-9.7.9.9.7.1/README.md
+new file mode 100644
+index 0000000..6f67355
+--- /dev/null
++++ b/docs/P0-9.7.9.9.7.1/README.md
+@@ -0,0 +1,31 @@
++# P0-9.7.9.9.7.1 — SystemUI被动浮层分类修复候选
++
++版本：naozho_wake **1.6.1 / 18**。时钟继续使用原 **0.6.28-dev / 43**，本轮没有构建或修改APK。
++
++仅修复Root唤醒Guard1将小型、不可聚焦、边界可确认的SystemUI浮层归入unreviewed_overlay的问题。新增 `class=decor class_reason=verified_passive_overlay actual_blocker=false`。不按DisplayFloatingWindow名称或微信包名放行，不扩大第三方应用白名单。
++
++## 当前验证状态
++
++- 代码完成、模块构建完成，86项定向生产代码断言通过。
++- 6窗**构造模型**：旧分类器 `VETO=additional_visible_window`，新分类器 `VETO=null`；decor 4→5，interactive 2→1，blocking 1→0，unknown 1→0。
++- 原有装饰窗口/拒绝规则53项对照通过。
++- 已收到DSH调查报告、旧探针输出、历史时间线及哈希清单，3份有清单记录的附件逐字节哈希核对通过。
++- **尚未收到 `10-window-visible-raw.txt`。历史17:21完整原始快照回放未完成；不把模型回归冒充该回放。**
++- 新模块未安装、未启用，微信真机完整链路未验证。旧模块的一次成功记录中浮层已销毁、前台回落Freeme，不能作为此次修复成功证据。
++
++当前发布供代码审查；补齐现存原始快照并回放通过后，再按审核批准进入一次微信真机验收。无需重采已有数据。
++
++## 文件
++
++- `naozho_wake-1.6.1.zip`：候选模块。
++- `naozho_wake-1.6.0-rollback.zip`：完整原版回滚模块。
++- `P0-9.7.9.9.7.1-source.zip`：完整源码，含共享分类器、构建脚本及测试。
++- `Foreground.java`、`WindowGeometry.java`、`VisibleWindowDump.java`：本次生产代码的独立副本。
++- `classifier-before-1.6.0.jar`、`classifier-after-1.6.1.jar`：只在电脑JRE11+运行的回放工具，无ADB、无Android上下文、无进程执行能力。
++- `baseline-classifier-source-1.6.0.zip`：旧分类器三份原始源码，来自记录的基线Git提交，可复现对照工具。
++- `classifier-*-synthetic.log`：构造六窗模型对照，不是私人设备原始数据。
++- `offline-regression.log`、`existing-decor-regression.log`：生产代码测试结果。
++- `artifact-verification.json`、`evidence-status.json`：未变项及证据状态。
++- `修复与回归报告.md`、`DSH安装验收回滚.md`、`SHA256SUMS.txt`。
++
++所有设备原始附件留在私有工作区，不上传公开仓库。本包不含新APK，不改变天气、方向守护或唤醒状态机。
+diff --git "a/docs/P0-9.7.9.9.7.1/\344\277\256\345\244\215\344\270\216\345\233\236\345\275\222\346\212\245\345\221\212.md" "b/docs/P0-9.7.9.9.7.1/\344\277\256\345\244\215\344\270\216\345\233\236\345\275\222\346\212\245\345\221\212.md"
+new file mode 100644
+index 0000000..91655ba
+--- /dev/null
++++ "b/docs/P0-9.7.9.9.7.1/\344\277\256\345\244\215\344\270\216\345\233\236\345\275\222\346\212\245\345\221\212.md"
+@@ -0,0 +1,82 @@
++# 修复、证据与回归报告
++
++## 根因与收到的真实证据
++
++DSH旧模块探针确认：前台微信已正确分类为app/focused_application，唯一阻塞者是SystemUI SYSTEM_ALERT。旧输出为additional_visible_window、decor=4、interactive=2、blocking=1、unknown=1。不存在“尚未识别微信所以需扩充应用白名单”的问题。
++
++已接收的调查报告、23-probe-wechat-final.txt、13-cycle-live-v2.txt均与98-SHA256清单的完整哈希匹配；原件没有改写或公开。23号探针明确给出该窗口 `touch_region=default_frame`，不能直接声称显式触摸区域已核实。13号文件是周期采样与事件摘要，不包含完整mAttrs/Frames/Insets窗口块，不能代替10-window-visible-raw.txt。
++
++完整10号原始快照仍缺；原Probe.java也未收到，但本轮已由Codex完成替代的电脑端回放工具，不要求DSH开发或编译程序。03-floating-window.txt可作交叉核对，不需要新采集。
++
++旧1.6.0发布模块中的wake.jar为58,635 B，SHA-256 `43f1cb698560ea407cc5dcfdc4f8182631235fb81756ef1f314fc801527cd589`。其大小与DSH描述一致，但附件没有设备端wake.jar的完整哈希，不能仅凭大小宣称两者已逐字节核对。基线源码来自Git `0ba11e1579b7096afb55c4af3ea04f3759cde89f`。
++
++## 最小生产代码修改
++
++1. Foreground.java：在原有secure、IME/面板、Keyguard/error、前台app、同任务窗口和既有装饰规则之后，新增wake路径专用规则；daily普通路径不扩展。
++2. WindowGeometry.java：保存frame/display的long面积，使用整数乘法核对2%上限；检查实际有界区域或同固件完整dump所证明的frame默认区域。
++3. VisibleWindowDump.java：仅为触摸默认区域证明保留两个布尔标记，不保存Configuration内容；不重写快照边界、flags或焦点解析。
++4. module.prop：1.6.1 / 18。
++
++其余生产源码均未修改。WakeDispatch、WakeDaemon、DARK/FULL_WAKE、RETURN、COMMIT、UID、DeliveryProof、Root ATM、焦点/首帧/LockTask和HANDOFF状态逻辑保持原样；focus_id_unknown的两次竞态未处理。
++
++## 允许条件
++
++全部同时满足：
++
++- 复用既有sysUi/platform判断；仅com.android.systemui或android平台窗口，不将com.android.*泛化为可信，也不按标题放行。
++- 平台窗口须UID1000；所有者UID必须属于用户0且可解析。将UID送入项目已有的checkPublicActivity → confirmStartingOwners，由PackageManager解析实际SystemUI UID并再次核对，失败时Guard1拒绝、RETURN为0。
++- 类型严格为SYSTEM_ALERT或APPLICATION_OVERLAY，非焦点，实际公开flags含NOT_FOCUSABLE；不会把pfl中的同名标记当fl。
++- visible、onscreen、surface均true，obscured明确false，几何有效且frame完全在display内。
++- frame面积≤display面积的2%，使用long整数比较；2%边界允许，超过即拒绝。没有采用旧附件中15%的建议。
++- 无既有lockscreenCapable/secure能力。
++- 触摸范围可确认且不超frame。显式Region须每个矩形有效且都在frame内；空Region可确认不拦截。未知、待处理、重复、格式异常或外溢Region全部拒绝。
++
++成功输出遵循原诊断命名：class=decor（内部kind）、class_reason=verified_passive_overlay、actual_blocker=false。其他未知窗口仍进入原additional_visible_window分支。
++
++## default_frame为何不能简单放行，以及本次怎样证明
++
++审查同固件原始services.jar，完整SHA-256：
++`70fa04e1e51c4008078cdc7fd6c1cc041769e39bd3cce99712ce1d374d81f468`。
++
++services.jar/classes3.dex中WindowState.dump(PrintWriter,String,boolean)：
++
++- dumpAll为true时先输出mGivenContentInsets和mGivenVisibleInsets。
++- 若mTouchableInsets非0，或mGivenInsetsPending为true，则输出模式与getTouchableRegion实际结果。
++- 两者为默认FRAME(0)与false时，该两行条件省略；之后输出mFullConfiguration。
++- getTouchableRegion在FRAME分支使用mFrame，后续crop/subtract只能缩小范围。
++- getSurfaceTouchableRegion只有isModal时才可能扩大到display；非模态走getTouchableRegion。
++
++同版framework提取DEX中WindowManager.LayoutParams.isModal使用 `(flags & 0x28)==0`，0x28包含NOT_FOCUSABLE(8)与NOT_TOUCH_MODAL(32)。因此必须有已解析的公开NOT_FOCUSABLE，才能排除全屏模态触摸扩张。
++
++新投影只将上述完整输出的前后字段转为固定布尔证明标记；两标记必须唯一、有序、属于同一窗口，并且不存在自定义/待处理Insets或显式Region冲突。加上原快照完整性和目标固件哈希约束，才能确认条件省略代表FRAME边界。**仅有default_frame字符串、缺少这些完整输出证据时仍然拒绝**。这不是unknown转false。
++
++## 定向测试
++
++所有分类均调用真实生产 VisibleWindowDump.inspectWake；没有手工构造预期输出冒充执行结果。
++
++- 86项断言：30×110显式区域、完整dump默认区域证明、6窗模型、SystemUI及平台身份、精确2%边界、numeric公开flags。
++- 负向覆盖：可聚焦两类overlay、全屏、超过2%、第三方、平台错误UID、未知owner/UID、跨用户/显示器、缺/越界/退化几何、SHOW_WHEN_LOCKED/TURN_SCREEN_ON/DISMISS_KEYGUARD/SECURE、缺/异常/重复/待处理/超frame/多片外溢触摸区域、缺/颠倒/重复默认区域证明。
++- 原有通知面板、ControlCenter、输入法、系统dialog、Keyguard/error、未知焦点、不完整快照和daily路径继续拒绝。
++- 原装饰窗口及其拒绝规则53项对照通过。
++- 两份电脑回放JAR无ProcessBuilder/Runtime执行调用，没有ADB或Root操作。旧版源码由基线Git直接读取，新版直接编译生产源码。
++
++构造6窗模型结果：
++
++| 指标 | 原1.6.0代码 | 修复代码 |
++|---|---|---|
++| VETO | additional_visible_window | null |
++| visible | 6 | 6 |
++| decor | 4 | 5 |
++| interactive | 2 | 1 |
++| blocking | 1 | 0 |
++| unknown | 1 | 0 |
++| 微信 | app/focused_application | app/focused_application |
++| 小浮层 | unclassified/unreviewed_overlay | decor/verified_passive_overlay |
++
++**表格是构造参数模型，不是17:21原始快照回放。** 完整原始快照补齐后，再运行两份工具记录确定性结果。当前不宣称该项通过。
++
++## 构建和保护项
++
++新版ZIP与原1.6.0对比，仅module.prop与wake.jar字节变化。weather.sh、clock-identities.tsv、rotation.jar、全部脚本逐字节一致；身份表完整保留35～43。构建时对9份实际APK逐个核对包名/版本/完整SHA与apksigner v2证书。APK43未重建。
++
++未修改手机、系统框架、SELinux、Device Owner、LockTask、系统旋转或300ms设置。新模块真机微信链路尚未验证；不拿旧模块浮层销毁后的成功轮次作为本次通过证据。
+diff --git a/kernelsu/naozho_power_daily/src/com/naozho/power/Foreground.java b/kernelsu/naozho_power_daily/src/com/naozho/power/Foreground.java
+index bb8cd27..62a58ab 100644
+--- a/kernelsu/naozho_power_daily/src/com/naozho/power/Foreground.java
++++ b/kernelsu/naozho_power_daily/src/com/naozho/power/Foreground.java
+@@ -245,6 +245,24 @@ final class Foreground {
+                 else if (!geom.boundedRegion()) reason="decor_touch_region";
+                 else { kind="decor"; reason=systemBar?"verified_edge_bar":"verified_passive_decor"; }
+                 if (!kind.equals("decor")) deny=reason;
++            } else if (wake && (sysUi || platform) && (type.equals("SYSTEM_ALERT") || type.equals("APPLICATION_OVERLAY"))) {
++                // Trust comes from the same server-reported owner checks as existing decor,
++                // never the window title. Retain all earlier secure/panel/metadata vetoes.
++                String overlayUid=field(body,"^ *mOwnerUid=([0-9]{1,9}) showForAllUsers=(?:true|false) package=[a-zA-Z0-9_.]{1,160}(?: .*)?$");
++                int uid=overlayUid.equals("unknown")?-1:Integer.parseInt(overlayUid);
++                if (uid<1000 || uid>=100000 || platform && uid!=1000) reason="passive_overlay_owner";
++                else if (focused || !canFocus.equals("false")) reason="passive_overlay_focus";
++                else if (!active || !covered.equals("false")) reason="passive_overlay_visibility";
++                else if (attrs.lockscreenCapable()) reason="passive_overlay_lockscreen";
++                else if (!geom.valid || !geom.atMostTwoPercent()) reason="passive_overlay_geometry";
++                else if (!geom.passiveBoundedRegion()) reason="passive_overlay_touch_region";
++                else {
++                    kind="decor"; reason="verified_passive_overlay";
++                    // Reuse the existing PackageManager SystemUI/platform UID confirmation
++                    // in checkPublicActivity before Guard1 can authorize any Return.
++                    result.startingWindowOwners.add(uid);
++                }
++                if (!kind.equals("decor")) deny="additional_visible_window";
+             } else {
+                 kind=type.contains("DIALOG")?"dialog":"unclassified";
+                 reason=type.equals("NAVIGATION_BAR_PANEL")?"unrecognized_nav_panel":"unreviewed_overlay";
+@@ -266,6 +284,7 @@ final class Foreground {
+                     " field_missing="+(missing.isEmpty()?"none":missing.substring(0,missing.length()-1))+
+                     " focusable_parse_status="+attrs.status+" touchable_parse_status="+attrs.status+
+                     " geometry_valid="+geom.valid+" touch_region="+geom.region+
++                    (reason.equals("verified_passive_overlay")?" touch_region_evidence="+geom.passiveRegionEvidence():"")+
+                     " collector_command=dumpsys_window_-a_visible collector_source=wms_visible window_block_index="+(n-1)+
+                     " flags_line_found="+attrs.found+" flags_parse_status="+attrs.status+" flags_source="+attrs.source+
+                     " flags_value_count="+attrs.valueCount+" flags_line_number="+attrs.lineNumber+
+diff --git a/kernelsu/naozho_power_daily/src/com/naozho/power/VisibleWindowDump.java b/kernelsu/naozho_power_daily/src/com/naozho/power/VisibleWindowDump.java
+index 4b03d91..2f96ca9 100644
+--- a/kernelsu/naozho_power_daily/src/com/naozho/power/VisibleWindowDump.java
++++ b/kernelsu/naozho_power_daily/src/com/naozho/power/VisibleWindowDump.java
+@@ -11,6 +11,9 @@ final class VisibleWindowDump {
+     private static final Pattern FOOTER=Pattern.compile("^  mBlurEnabled=(?:true|false)[ \\t]*$");
+     private static final Pattern BLOCK=Pattern.compile("^  Window #[0-9]+ Window\\{[0-9a-fA-F]+ u[0-9]+ [^{}\\r\\n]+\\}:[ \\t]*$");
+     private static final Pattern STATE=Pattern.compile("^(?:mOwnerUid|mDisplayId|mActivityRecord|mBaseLayer|isOnScreen|isVisible|mHasSurface|mViewVisibility|mTouchableInsets|touchable region|Frames: parent)=");
++    private static final String PIXEL="-?\\d{1,6}";
++    private static final String INSET_RECT="\\["+PIXEL+","+PIXEL+"\\]\\["+PIXEL+","+PIXEL+"\\]";
++    private static final Pattern GIVEN_INSETS=Pattern.compile("mGivenContentInsets="+INSET_RECT+" mGivenVisibleInsets="+INSET_RECT);
+     private static final Pattern ATTR=Pattern.compile("^mAttrs[ \\t]*=[ \\t]*\\{");
+     private static final Pattern SECTION=Pattern.compile("^  (?:[A-Z][^=]*:|m[A-Za-z0-9]+=[^ ].*)$");
+     private static final Pattern FLAGS=Pattern.compile("^(?:fl|flags)[ \\t]*=");
+@@ -98,6 +101,14 @@ final class VisibleWindowDump {
+             if (line.startsWith("  Hiding System Alert Windows:") || line.startsWith("  Windows force removing:"))
+                 throw new Refused("windows_unconfirmed");
+             if (!inWindow) continue;
++            // Same-firmware WindowState.dump(all=true) brackets the conditional touch
++            // section with these fields. Persist only proof atoms, never Configuration.
++            if (line.startsWith("    ") && (GIVEN_INSETS.matcher(trim).matches() || trim.startsWith("mFullConfiguration={") && trim.endsWith("}"))) {
++                if (depth>0) out.append("    attrs_incomplete=true\n");
++                depth=0; afterBase=false;
++                out.append(GIVEN_INSETS.matcher(trim).matches()?"    full_touch_insets_begin=true\n":"    full_touch_insets_end=true\n");
++                continue;
++            }
+             if (STATE.matcher(trim).find()) {
+                 if (depth>0) out.append("    attrs_incomplete=true\n");
+                 hasFields=true; depth=0; afterBase=false;
+diff --git a/kernelsu/naozho_power_daily/src/com/naozho/power/WindowGeometry.java b/kernelsu/naozho_power_daily/src/com/naozho/power/WindowGeometry.java
+index 09afb75..84fcd2f 100644
+--- a/kernelsu/naozho_power_daily/src/com/naozho/power/WindowGeometry.java
++++ b/kernelsu/naozho_power_daily/src/com/naozho/power/WindowGeometry.java
+@@ -12,7 +12,12 @@ final class WindowGeometry {
+     private static final Pattern PIECE=Pattern.compile("\\("+N+", *"+N+", *"+N+", *"+N+"\\)");
+     final boolean valid,edge;
+     final String region;
+-    private WindowGeometry(boolean valid,boolean edge,String region) { this.valid=valid; this.edge=edge; this.region=region; }
++    private final long frameArea, displayArea;
++    private final boolean defaultFrameProven;
++    private WindowGeometry(boolean valid,boolean edge,String region) { this(valid,edge,region,0,0,false); }
++    private WindowGeometry(boolean valid,boolean edge,String region,long frameArea,long displayArea,boolean defaultFrameProven) {
++        this.valid=valid; this.edge=edge; this.region=region; this.frameArea=frameArea; this.displayArea=displayArea; this.defaultFrameProven=defaultFrameProven;
++    }
+     static WindowGeometry parse(String body) {
+         Matcher m=FRAMES.matcher(body);
+         if (!m.find()) return new WindowGeometry(false,false,"unknown");
+@@ -21,7 +26,8 @@ final class WindowGeometry {
+         boolean valid=!m.find() && p[0]<=p[4] && p[1]<=p[5] && p[2]>=p[6] && p[3]>=p[7] && p[4]<p[6] && p[5]<p[7];
+         boolean edge=valid && ((p[4]==p[0] || p[6]==p[2]) && 6*(p[6]-p[4])<=p[2]-p[0] ||
+                     (p[5]==p[1] || p[7]==p[3]) && 6*(p[7]-p[5])<=p[3]-p[1]);
+-        return new WindowGeometry(valid,edge,region(body,p));
++        return new WindowGeometry(valid,edge,region(body,p),
++                (long)(p[6]-p[4])*(p[7]-p[5]),(long)(p[2]-p[0])*(p[3]-p[1]),defaultFrameProof(body));
+     }
+     private static String region(String body,int[] p) {
+         Matcher insets=Pattern.compile("(?m)^[ \\t]*mTouchableInsets=(\\d+) mGivenInsetsPending=(true|false)[ \\t]*$").matcher(body);
+@@ -49,5 +55,22 @@ final class WindowGeometry {
+         }
+         return "in_frame";
+     }
++    private static boolean defaultFrameProof(String body) {
++        if (body.contains("mTouchableInsets=") || REGION.matcher(body).find()) return false;
++        Matcher begin=Pattern.compile("(?m)^    full_touch_insets_begin=true$").matcher(body);
++        Matcher end=Pattern.compile("(?m)^    full_touch_insets_end=true$").matcher(body);
++        if (!begin.find() || !end.find()) return false;
++        int start=begin.start(), stop=end.start();
++        return start<stop && !begin.find() && !end.find();
++    }
++    // No generic default-frame fallback: all=true omission is evidence only when
++    // the reviewed WMS conditional section was completely traversed. With the
++    // separately required NOT_FOCUSABLE, isModal() is false, so WMS cannot expand
++    // this default region to the display. Cropping/exclusion can only shrink it.
++    boolean passiveBoundedRegion() {
++        return region.equals("in_frame") || region.equals("empty") || region.equals("default_frame") && defaultFrameProven;
++    }
++    String passiveRegionEvidence() { return defaultFrameProven?"framework_full_dump_default":"explicit_region"; }
++    boolean atMostTwoPercent() { return valid && frameArea>0 && displayArea>0 && frameArea*100L<=displayArea*2L; }
+     boolean boundedRegion() { return region.equals("default_frame") || region.equals("in_frame") || region.equals("empty"); }
+ }
+diff --git a/kernelsu/naozho_wake/build_classifier_replay.py b/kernelsu/naozho_wake/build_classifier_replay.py
+new file mode 100644
+index 0000000..cbff014
+--- /dev/null
++++ b/kernelsu/naozho_wake/build_classifier_replay.py
+@@ -0,0 +1,35 @@
++#!/usr/bin/env python3
++"""Build host-only production classifier replay JARs. No Android SDK, ADB or Root required."""
++from pathlib import Path
++from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
++import argparse,subprocess,tempfile
++r=Path(__file__).resolve().parent;repo=r.parents[1]
++p=argparse.ArgumentParser(description=__doc__)
++p.add_argument('--out',required=True,type=Path)
++p.add_argument('--baseline-source',type=Path,help='Released baseline-classifier-source-1.6.0.zip, optional')
++a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
++daily=repo/'kernelsu/naozho_power_daily/src/com/naozho/power';shared=repo/'kernelsu/naozho_power/src/com/naozho/power'
++versions=['after-1.6.1']+(['before-1.6.0'] if a.baseline_source else [])
++with tempfile.TemporaryDirectory() as tmp:
++ for version in versions:
++  work=Path(tmp)/version;work.mkdir();classes=work/'classes';classes.mkdir()
++  sources=[daily/(n+'.java') for n in ['Foreground','WindowGeometry','WindowAttributes','VisibleWindowDump','WakeForeground']]+[shared/'TrialChecks.java',shared/'DeliveryProof.java',r/'tests/PassiveOverlayTest.java',r/'tests/PassiveOverlayProbe.java']
++  if version.startswith('before'):
++   with ZipFile(a.baseline_source) as z:
++    expected={'Foreground.java','WindowGeometry.java','VisibleWindowDump.java'}
++    if set(z.namelist())!=expected:raise ValueError('Invalid baseline source entries')
++    for name in expected:
++     original=daily/name;copy=work/name;copy.write_bytes(z.read(name));sources=[copy if f==original else f for f in sources]
++  subprocess.run(['javac','--release','11','-d',classes,*sources],check=True)
++  jar=a.out/('classifier-'+version+'.jar')
++  files={'META-INF/MANIFEST.MF':b'Manifest-Version: 1.0\nMain-Class: com.naozho.power.PassiveOverlayProbe\n\n'}
++  files.update({f.relative_to(classes).as_posix():f.read_bytes() for f in classes.rglob('*.class')})
++  for name,data in files.items():
++   if b'java/lang/ProcessBuilder' in data or b'java/lang/Runtime' in data:raise ValueError('Unexpected execution capability')
++  with ZipFile(jar,'w') as z:
++   for name,data in sorted(files.items()):
++    i=ZipInfo(name,(2026,11,29,0,0,0));i.compress_type=ZIP_DEFLATED;i.external_attr=0o100644<<16;z.writestr(i,data)
++  result=subprocess.check_output(['java','-jar',jar],text=True)
++  if ('VETO=additional_visible_window' if version.startswith('before') else 'VETO=null') not in result:raise ValueError('Synthetic regression failed')
++  (a.out/('classifier-'+version+'-synthetic.log')).write_text(result)
++  print(jar)
+diff --git a/kernelsu/naozho_wake/module/module.prop b/kernelsu/naozho_wake/module/module.prop
+index c4c33b4..9b8ae81 100644
+--- a/kernelsu/naozho_wake/module/module.prop
++++ b/kernelsu/naozho_wake/module/module.prop
+@@ -1,6 +1,6 @@
+ id=naozho_wake
+ name=念晴时钟 · 完整唤醒返回 + Root 天气调度
+-version=1.6.0
+-versionCode=17
++version=1.6.1
++versionCode=18
+ author=naozho
+ description=CPDAY10 API 36. Wake observer plus KernelSU-owned hourly weather dispatch (SELinux-safe am invocation) for ROMs whose component firewall blocks app deliveries.
+diff --git a/kernelsu/naozho_wake/test_passive_overlay.py b/kernelsu/naozho_wake/test_passive_overlay.py
+new file mode 100644
+index 0000000..3d9665b
+--- /dev/null
++++ b/kernelsu/naozho_wake/test_passive_overlay.py
+@@ -0,0 +1,13 @@
++#!/usr/bin/env python3
++"""Compile and run the actual classifier. Optional private replay is never copied into the repo."""
++import argparse,importlib.util,subprocess,tempfile
++from pathlib import Path
++p=argparse.ArgumentParser(description=__doc__)
++p.add_argument('--sdk',required=True,type=Path);p.add_argument('--private-dump',type=Path);p.add_argument('--focus-id')
++a=p.parse_args()
++if bool(a.private_dump)!=bool(a.focus_id):p.error('private-dump and focus-id must be provided together')
++r=Path(__file__).resolve().parent
++spec=importlib.util.spec_from_file_location('wake_build',r/'build.py');build=importlib.util.module_from_spec(spec);spec.loader.exec_module(build)
++with tempfile.TemporaryDirectory() as out:
++ subprocess.run(['javac','--release','11','-cp',str(a.sdk),'-d',out,*map(str,build.sources()),str(r/'tests/PassiveOverlayTest.java'),str(r/'tests/PassiveOverlayProbe.java')],check=True)
++ subprocess.run(['java','-cp',out,'com.naozho.power.PassiveOverlayTest',*([str(a.private_dump),a.focus_id] if a.private_dump else [])],check=True)
+diff --git a/kernelsu/naozho_wake/tests/PassiveOverlayProbe.java b/kernelsu/naozho_wake/tests/PassiveOverlayProbe.java
+new file mode 100644
+index 0000000..505ea75
+--- /dev/null
++++ b/kernelsu/naozho_wake/tests/PassiveOverlayProbe.java
+@@ -0,0 +1,23 @@
++package com.naozho.power;
++
++import java.nio.file.Files;
++import java.nio.file.Path;
++
++/** Minimal offline harness; no ADB, no Return, no raw titles. */
++public final class PassiveOverlayProbe {
++    public static void main(String[] args) throws Exception {
++        String raw,id;
++        if(args.length==0){
++            raw=PassiveOverlayTest.sixWindowModel();
++            id="63f219";
++            System.out.println("input_kind=SYNTHETIC_NOT_PRIVATE_CAPTURE");
++        }else{
++            if(args.length!=2)throw new IllegalArgumentException("PRIVATE_DUMP FOCUS_ID");
++            raw=Files.readString(Path.of(args[0]));id=args[1];
++            System.out.println("input_kind=PRIVATE_FILE");
++        }
++        Foreground.Windows w=VisibleWindowDump.inspectWake(raw,id);
++        System.out.println("VETO="+w.veto+w.totals());
++        for(String row:w.rows)System.out.println(row);
++    }
++}
+diff --git a/kernelsu/naozho_wake/tests/PassiveOverlayTest.java b/kernelsu/naozho_wake/tests/PassiveOverlayTest.java
+new file mode 100644
+index 0000000..f1c6fbc
+--- /dev/null
++++ b/kernelsu/naozho_wake/tests/PassiveOverlayTest.java
+@@ -0,0 +1,132 @@
++package com.naozho.power;
++
++import java.nio.file.Files;
++import java.nio.file.Path;
++
++/** All decisions call the production VisibleWindowDump.inspectWake/project/classifier.
++ * Built-in inputs are synthetic, not a claim of replaying the private 17:21 capture. */
++public final class PassiveOverlayTest {
++    private static int checks;
++    private static final String SYS="com.android.systemui", PAGE="com.tencent.mm/.ui.LauncherUI", ID="63f219";
++    private static final String DISPLAY="[0,0][720,720]";
++    static String window(int index,String id,String name,String owner,String type,String flags,String frame,String region) {
++        return "  Window #"+index+" Window{"+id+" u0 "+name+"}:\n"+
++            "    mDisplayId=0\n"+
++            "    mOwnerUid="+(owner.equals("android")?1000:10001)+" showForAllUsers=false package="+owner+" appop=NONE\n"+
++            "    mAttrs={(0,0)(fillxfill) ty="+type+" fmt=TRANSLUCENT\n"+
++            "      fl="+flags+"\n      pfl=TRUSTED_OVERLAY}\n"+
++            "    isOnScreen=true\n    isVisible=true\n    mHasSurface=true\n"+
++            "    mViewVisibility=0x0 mHaveFrame=true mObscured=false\n"+
++            "    Frames: parent="+DISPLAY+" display="+DISPLAY+" frame="+frame+" last="+frame+"\n"+
++            "    mTouchableInsets=3 mGivenInsetsPending=false\n"+
++            (region==null?"":"    touchable region="+region+"\n");
++    }
++    static String overlay(String owner,String type,String flags,String frame,String region) {
++        return window(0,"aa11","SyntheticPassiveEdge",owner,type,flags,frame,region);
++    }
++    static String app() {return window(1,ID,PAGE,"com.tencent.mm","BASE_APPLICATION","HARDWARE_ACCELERATED",DISPLAY,"SkRegion((0,0,720,720))");}
++    static String scene(String overlay) {return "Dump time: 2026-01-01 00:00:00.000\nWINDOW MANAGER WINDOWS (dumpsys window windows)\n"+overlay+app()+"  mBlurEnabled=true\n";}
++    static String sixWindowModel() {
++        String passive=overlay(SYS,"SYSTEM_ALERT","NOT_FOCUSABLE","[0,305][30,415]","SkRegion((0,305,30,415))")
++                .replace("Window #0","Window #4")
++                .replace("    mTouchableInsets=3 mGivenInsetsPending=false\n    touchable region=SkRegion((0,305,30,415))\n",
++                        "    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]\n    mFullConfiguration={test}\n");
++        return "WINDOW MANAGER WINDOWS (dumpsys window windows)\n"+
++            window(0,"ab01","ScreenDecorOverlayBottom",SYS,"NAVIGATION_BAR_PANEL","NOT_FOCUSABLE NOT_TOUCHABLE","[0,690][720,720]","SkRegion()")+
++            window(1,"ab02","ScreenDecorOverlay",SYS,"NAVIGATION_BAR_PANEL","NOT_FOCUSABLE NOT_TOUCHABLE","[0,0][720,30]","SkRegion()")+
++            window(2,"ab03","NavigationBar0",SYS,"NAVIGATION_BAR","NOT_FOCUSABLE NOT_TOUCH_MODAL","[0,698][720,720]","SkRegion((0,698,720,720))")+
++            window(3,"ab04","StatusBar",SYS,"STATUS_BAR","NOT_FOCUSABLE","[0,0][720,44]","SkRegion((0,0,720,44))")+
++            passive+app().replace("Window #1","Window #5")+"  mBlurEnabled=true\n";
++    }
++    static void check(String label,boolean ok) {if(!ok)throw new AssertionError(label);checks++;System.out.println("PASS "+label);}
++    static Foreground.Windows inspect(String overlay){return VisibleWindowDump.inspectWake(scene(overlay),ID);}
++    static void allow(String label,String overlay) {
++        Foreground.Windows w=inspect(overlay);
++        check(label+" veto",w.veto==null);
++        check(label+" classification",w.decorCount==1 && w.blockingCount==0 && w.unknownCount==0 && w.interactiveCount==1);
++        check(label+" passive",w.rows.get(0).contains("class=decor class_reason=verified_passive_overlay") && w.rows.get(0).endsWith("actual_blocker=false"));
++        check(label+" app",w.rows.get(1).contains("class=app class_reason=focused_application") && w.focused.equals("com.tencent.mm/com.tencent.mm.ui.LauncherUI"));
++    }
++    static void deny(String label,String overlay){
++        Foreground.Windows w=inspect(overlay);
++        check(label,w.veto!=null && w.blockingCount>0 && w.rows.get(0).endsWith("actual_blocker=true"));
++    }
++    public static void main(String[] args) throws Exception {
++        Foreground.Windows six=VisibleWindowDump.inspectWake(sixWindowModel(),ID);
++        check("six-window synthetic model",six.veto==null && six.visibleCount==6 && six.decorCount==5 && six.interactiveCount==1 && six.blockingCount==0 && six.unknownCount==0);
++        String small=overlay(SYS,"SYSTEM_ALERT","NOT_FOCUSABLE","[0,305][30,415]","SkRegion((0,305,30,415))");
++        allow("reported 30x110 geometry, synthetic explicit region",small);
++        allow("numeric public flags",small.replace("fl=NOT_FOCUSABLE","fl=0x8"));
++        deny("private NOT_FOCUSABLE is not a public capability",small.replace("fl=NOT_FOCUSABLE","fl=NOT_TOUCH_MODAL").replace("pfl=TRUSTED_OVERLAY","pfl=NOT_FOCUSABLE TRUSTED_OVERLAY"));
++        allow("application overlay",small.replace("ty=SYSTEM_ALERT","ty=APPLICATION_OVERLAY"));
++        allow("trusted platform",small.replace("mOwnerUid=10001", "mOwnerUid=1000").replace("package="+SYS,"package=android"));
++        allow("no title allowlist",small.replace("SyntheticPassiveEdge","UnrelatedNeutralTitle"));
++        allow("explicit empty input region",small.replace("SkRegion((0,305,30,415))","SkRegion()"));
++        allow("exact 2 percent",overlay(SYS,"SYSTEM_ALERT","NOT_FOCUSABLE","[0,0][72,144]","SkRegion((0,0,72,144))"));
++        String proofDefault=small.replace("    mTouchableInsets=3 mGivenInsetsPending=false\n    touchable region=SkRegion((0,305,30,415))\n",
++                "    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]\n    mFullConfiguration={test}\n");
++        allow("firmware-proven complete default frame",proofDefault);
++        check("default proof explicit diagnostics",inspect(proofDefault).rows.get(0).contains("touch_region_evidence=framework_full_dump_default"));
++        deny("missing default proof prefix",proofDefault.replace("mGivenContentInsets=","missingContentInsets="));
++        deny("missing default proof suffix",proofDefault.replace("mFullConfiguration=","missingConfiguration="));
++        deny("malformed default proof",proofDefault.replace("mGivenVisibleInsets=[0,0][0,0]","mGivenVisibleInsets=unknown"));
++        deny("reversed default proof",proofDefault.replace("    mFullConfiguration={test}\n","").replace("    mGivenContentInsets=","    mFullConfiguration={test}\n    mGivenContentInsets="));
++        deny("pending input defeats proof",proofDefault.replace("    mFullConfiguration=","    mTouchableInsets=0 mGivenInsetsPending=true\n    mFullConfiguration="));
++        deny("out-of-frame actual region defeats proof",proofDefault+"    touchable region=SkRegion((0,0,720,720))\n");
++        deny("duplicate default prefix",proofDefault.replace("    mGivenContentInsets=","    mGivenContentInsets=[0,0][0,0] mGivenVisibleInsets=[0,0][0,0]\n    mGivenContentInsets="));
++        deny("focusable alert",small.replace("fl=NOT_FOCUSABLE","fl=NOT_TOUCH_MODAL"));
++        deny("focusable application overlay",small.replace("ty=SYSTEM_ALERT","ty=APPLICATION_OVERLAY").replace("fl=NOT_FOCUSABLE","fl=NOT_TOUCH_MODAL"));
++        deny("full screen",overlay(SYS,"SYSTEM_ALERT","NOT_FOCUSABLE",DISPLAY,"SkRegion((0,0,720,720))"));
++        deny("third party even with trusted-overlay flag",small.replace("package="+SYS,"package=org.example.overlay"));
++        deny("wrong platform UID",small.replace("package="+SYS,"package=android"));
++        deny("unknown owner",small.replace("package="+SYS,"owner_missing=true"));
++        deny("non system-user UID",small.replace("mOwnerUid=10001","mOwnerUid=110001"));
++        deny("unknown UID",small.replace("mOwnerUid=10001","mOwnerUid=unknown"));
++        check("passive UID flows into existing PM confirmation",inspect(small).startingWindowOwners.contains(10001));
++        WakeForeground.Task owners=new WakeForeground.Task("com.tencent.mm/com.tencent.mm.ui.LauncherUI",ID,"abc",3,10191,new String[]{"0","0","720","720"});
++        owners.startingWindowOwners.addAll(inspect(small).startingWindowOwners);
++        owners.confirmStartingOwners(10001);
++        check("matching actual SystemUI UID accepted",true);
++        try {owners.confirmStartingOwners(10002);throw new AssertionError("UID mismatch accepted");}
++        catch(TrialChecks.Refused expected){check("wrong actual SystemUI UID remains refused",expected.getMessage().equals("wake_starting_window_owner"));}
++        for(String flags:new String[]{"NOT_FOCUSABLE SHOW_WHEN_LOCKED","NOT_FOCUSABLE TURN_SCREEN_ON","NOT_FOCUSABLE DISMISS_KEYGUARD","NOT_FOCUSABLE SECURE","0x00080008"})
++            deny("protected flags "+flags,small.replace("fl=NOT_FOCUSABLE","fl="+flags));
++        deny("above 2 percent",overlay(SYS,"SYSTEM_ALERT","NOT_FOCUSABLE","[0,0][72,145]","SkRegion((0,0,72,145))"));
++        deny("geometry missing",small.replace("Frames: parent=","unavailableFrames: parent="));
++        deny("geometry outside display",small.replace("frame=[0,305][30,415]","frame=[-1,305][30,415]"));
++        deny("zero width",small.replace("frame=[0,305][30,415]","frame=[0,305][0,415]"));
++        deny("missing custom input region",small.replace("    touchable region=SkRegion((0,305,30,415))\n",""));
++        deny("default frame is not actual region evidence",small.replace("mTouchableInsets=3","mTouchableInsets=0").replace("    touchable region=SkRegion((0,305,30,415))\n",""));
++        deny("out of frame input interception",small.replace("SkRegion((0,305,30,415))","SkRegion((0,0,720,720))"));
++        deny("second input piece outside",small.replace("SkRegion((0,305,30,415))","SkRegion((0,305,30,415)(0,0,720,720))"));
++        deny("malformed input region",small.replace("SkRegion((0,305,30,415))","SkRegion(unknown)"));
++        deny("pending input region",small.replace("mGivenInsetsPending=false","mGivenInsetsPending=true"));
++        deny("duplicate input region",small+"    touchable region=SkRegion()\n");
++        deny("different display",small.replace("mDisplayId=0","mDisplayId=1"));
++        deny("different user",small.replace(" u0 "," u10 "));
++        deny("not actively visible",small.replace("isOnScreen=true","isOnScreen=false"));
++        deny("obscured",small.replace("mObscured=false","mObscured=true"));
++        deny("missing flags",small.replace("fl=NOT_FOCUSABLE","missing_flags=NOT_FOCUSABLE"));
++        for(String type:new String[]{"NOTIFICATION_SHADE","INPUT_METHOD","SYSTEM_DIALOG","KEYGUARD_DIALOG","SYSTEM_ERROR"})
++            deny("original protected type "+type,small.replace("ty=SYSTEM_ALERT","ty="+type));
++        deny("notification shade name protected",small.replace("SyntheticPassiveEdge","NotificationShade"));
++        deny("control center name protected",small.replace("SyntheticPassiveEdge","ControlCenter"));
++        check("focused overlay stays rejected",VisibleWindowDump.inspectWake(scene(small),"aa11").veto!=null);
++        check("unknown focus stays rejected",VisibleWindowDump.inspectWake(scene(small),"bb22").veto!=null);
++        check("snapshot truncation stays rejected",VisibleWindowDump.inspectWake(scene(small).replace("  mBlurEnabled=true\n",""),ID).veto!=null);
++        check("daily path not expanded",VisibleWindowDump.inspect(scene(small),ID).veto!=null);
++        Foreground.Windows result=inspect(small);
++        check("diagnostics do not leak title",result.rows.stream().noneMatch(row->row.contains("SyntheticPassiveEdge")));
++        System.out.println("synthetic positive row="+result.rows.get(0));
++        System.out.println("synthetic app row="+result.rows.get(1));
++        System.out.println("passive overlay production assertions passed="+checks);
++        if(args.length!=0) {
++            if(args.length!=2)throw new IllegalArgumentException("optional PRIVATE_DUMP FOCUS_ID");
++            Foreground.Windows actual=VisibleWindowDump.inspectWake(Files.readString(Path.of(args[0])),args[1]);
++            System.out.println("private_replay_veto="+actual.veto+actual.totals());
++            for(String row:actual.rows)System.out.println(row);
++            if(actual.veto!=null || actual.rows.stream().noneMatch(row->row.contains("class=decor class_reason=verified_passive_overlay")))
++                throw new AssertionError("private capture did not meet passive rule");
++        }
++    }
++}
