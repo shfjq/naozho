@@ -1,0 +1,110 @@
+{
+  "source": "same-firmware extracted DEX; original services.jar SHA independently rechecked",
+  "services_sha256": "70fa04e1e51c4008078cdc7fd6c1cc041769e39bd3cce99712ce1d374d81f468",
+  "methods": [
+    {
+      "dex": "services.jar:classes3",
+      "method": "com.android.server.wm.ActivityTaskManagerService.registerTaskStackListener:(Landroid/app/ITaskStackListener;)V",
+      "relevant_instructions": [
+        "0000: const-string v0, \"registerTaskStackListener()\" // string@565e",
+        "0002: invoke-static {v0}, Lcom/android/server/wm/ActivityTaskManagerService;.enforceTaskPermission:(Ljava/lang/String;)V // method@13ba",
+        "0007: invoke-virtual {v1, v2}, Lcom/android/server/wm/TaskChangeNotificationController;.registerTaskStackListener:(Landroid/app/ITaskStackListener;)V // method@2d61"
+      ]
+    },
+    {
+      "dex": "services.jar:classes3",
+      "method": "com.android.server.wm.ActivityTaskManagerService.unregisterTaskStackListener:(Landroid/app/ITaskStackListener;)V",
+      "relevant_instructions": [
+        "0000: const-string v0, \"unregisterTaskStackListener()\" // string@61c2",
+        "0002: invoke-static {v0}, Lcom/android/server/wm/ActivityTaskManagerService;.enforceTaskPermission:(Ljava/lang/String;)V // method@13ba",
+        "0007: invoke-virtual {v1, v2}, Lcom/android/server/wm/TaskChangeNotificationController;.unregisterTaskStackListener:(Landroid/app/ITaskStackListener;)V // method@2d62"
+      ]
+    },
+    {
+      "dex": "services.jar:classes3",
+      "method": "com.android.server.wm.DisplayRotation.setUserRotation:(IILjava/lang/String;)V",
+      "relevant_instructions": [
+        "001a: const-string v4, \"accelerometer_rotation\" // string@2967",
+        "001d: invoke-static {v3, v4, v0, v6}, Landroid/provider/Settings$System;.putIntForUser:(Landroid/content/ContentResolver;Ljava/lang/String;II)Z // method@05ab",
+        "0020: const-string v4, \"user_rotation\" // string@632c",
+        "0022: invoke-static {v3, v4, v5, v6}, Landroid/provider/Settings$System;.putIntForUser:(Landroid/content/ContentResolver;Ljava/lang/String;II)Z // method@05ab",
+        "003b: invoke-virtual {v6, v2, v4, v5}, Lcom/android/server/wm/DisplayWindowSettings;.setUserRotation:(Lcom/android/server/wm/DisplayContent;II)V // method@21b4"
+      ]
+    },
+    {
+      "dex": "services.jar:classes3",
+      "method": "com.android.server.wm.WindowManagerService.freezeDisplayRotation:(IILjava/lang/String;)V",
+      "relevant_instructions": [
+        "0000: const-string v0, \"android.permission.SET_ORIENTATION\" // string@2b81",
+        "0002: const-string v1, \"freezeRotation()\" // string@34bb",
+        "005f: invoke-virtual {v7, v8, v9}, Lcom/android/server/wm/DisplayRotation;.freezeRotation:(ILjava/lang/String;)V // method@20f5",
+        "0083: const-string v7, \"Requires SET_ORIENTATION permission\" // string@22d9"
+      ]
+    },
+    {
+      "dex": "services.jar:classes3",
+      "method": "com.android.server.wm.WindowManagerService.getDisplayUserRotation:(I)I",
+      "relevant_instructions": [
+        "0021: invoke-virtual {v1}, Lcom/android/server/wm/DisplayRotation;.getUserRotation:()I // method@2100"
+      ]
+    },
+    {
+      "dex": "services.jar:classes3",
+      "method": "com.android.server.wm.WindowManagerService.isDisplayRotationFrozen:(I)Z",
+      "relevant_instructions": [
+        "0021: invoke-virtual {v1}, Lcom/android/server/wm/DisplayRotation;.isRotationFrozen:()Z // method@210c"
+      ]
+    },
+    {
+      "dex": "services.jar:classes3",
+      "method": "com.android.server.wm.WindowManagerService.thawDisplayRotation:(ILjava/lang/String;)V",
+      "relevant_instructions": [
+        "0000: const-string v0, \"android.permission.SET_ORIENTATION\" // string@2b81",
+        "0002: const-string v1, \"thawRotation()\" // string@60ad",
+        "0053: invoke-virtual {v6, v7}, Lcom/android/server/wm/DisplayRotation;.thawRotation:(Ljava/lang/String;)V // method@2123",
+        "006f: const-string v6, \"Requires SET_ORIENTATION permission\" // string@22d9"
+      ]
+    },
+    {
+      "dex": "services.jar:classes3",
+      "method": "com.android.server.wm.DisplayRotation.thawRotation:(Ljava/lang/String;)V",
+      "relevant_calls": [
+        "0001: iget v1, v2, Lcom/android/server/wm/DisplayRotation;.mUserRotation:I",
+        "0003: invoke-virtual {v2, v0, v1, v3}, Lcom/android/server/wm/DisplayRotation;.setUserRotation:(IILjava/lang/String;)V"
+      ]
+    },
+    {
+      "dex": "services.jar:classes3",
+      "method": "com.android.server.wm.DisplayRotation.updateSettings:()Z",
+      "relevant_calls": [
+        "0027: invoke-static {v0, v6, v5, v3}, Landroid/provider/Settings$System;.getIntForUser:(Landroid/content/ContentResolver;Ljava/lang/String;II)I",
+        "002b: iget v7, v9, Lcom/android/server/wm/DisplayRotation;.mUserRotation:I",
+        "002f: iput v6, v9, Lcom/android/server/wm/DisplayRotation;.mUserRotation:I",
+        "0036: invoke-static {v0, v7, v5, v3}, Landroid/provider/Settings$System;.getIntForUser:(Landroid/content/ContentResolver;Ljava/lang/String;II)I",
+        "003f: iget v8, v9, Lcom/android/server/wm/DisplayRotation;.mUserRotationMode:I",
+        "0043: iput v7, v9, Lcom/android/server/wm/DisplayRotation;.mUserRotationMode:I"
+      ]
+    },
+    {
+      "dex": "services.jar:classes3",
+      "method": "com.android.server.wm.DisplayRotation.useDefaultSettingsProvider:()Z",
+      "relevant_calls": [
+        "0000: iget-boolean v0, v0, Lcom/android/server/wm/DisplayRotation;.isDefaultDisplay:Z"
+      ]
+    },
+    {
+      "dex": "framework.jar:classes2",
+      "method": "android.inputmethodservice.InputMethodService.onConfigureWindow:(Landroid/view/Window;ZZ)V",
+      "relevant_calls": [
+        "0019: invoke-virtual {v3, v1, v2}, Landroid/view/Window;.setLayout:(II)V"
+      ]
+    },
+    {
+      "dex": "framework.jar:classes2",
+      "method": "android.inputmethodservice.InputMethodService.onCreate:()V",
+      "relevant_calls": [
+        "0082: invoke-direct {v4, v10, v5, v6}, Landroid/inputmethodservice/SoftInputWindow;.<init>:(Landroid/inputmethodservice/InputMethodService;ILandroid/view/KeyEvent$DispatcherState;)V"
+      ]
+    }
+  ]
+}

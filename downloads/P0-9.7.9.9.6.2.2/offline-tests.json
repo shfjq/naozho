@@ -1,0 +1,67 @@
+{
+  "environment": "Robolectric SDK35 native graphics, not CPDAY10. Test InputConnection is not a real Chinese IME.",
+  "suites": [
+    {
+      "name": "com.naozho.clock.ui.NativeImeRotationTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.644"
+    },
+    {
+      "name": "com.naozho.clock.ui.ClockRotationLifecycleTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.792"
+    },
+    {
+      "name": "com.naozho.clock.ui.OtherActivitiesLandscapeTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.285"
+    },
+    {
+      "name": "com.naozho.clock.ui.AppWindowRotationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.512"
+    },
+    {
+      "name": "com.naozho.clock.mode.RetainedClockWindowTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "12.817"
+    },
+    {
+      "name": "com.naozho.clock.ui.ClockRotationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.607"
+    },
+    {
+      "name": "com.naozho.clock.ui.AppExitNavigationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.801"
+    }
+  ],
+  "test_count": 23,
+  "failures": 0,
+  "root_rotation_transaction_assertions": 80,
+  "root_rotation_convergence_assertions": 8,
+  "identity_assertions": 54,
+  "phone_tests": "NOT_RUN"
+}

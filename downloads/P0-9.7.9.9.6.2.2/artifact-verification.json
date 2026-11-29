@@ -1,0 +1,39 @@
+{
+  "package": "com.naozho.clock",
+  "versionName": "0.6.28-dev",
+  "versionCode": 43,
+  "signer_sha256": "801bc9dd5ea1144377f8e4520e1bb8bf6950e9e8d22733bba0465076df1c9578",
+  "apk_v2_signature_verified": true,
+  "module": "1.6.0/17",
+  "identity_versions": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "old_identity_rows_unchanged": true,
+  "weather_byte_identical": true,
+  "weather_sha256": "06421a91ee35172c4a2a18896e1af9d69622bf4cec5808959f8a5e8b674890bf",
+  "existing_module_files_changed": [
+    "clock-identities.tsv",
+    "customize.sh",
+    "module.prop",
+    "uninstall.sh",
+    "wake.jar"
+  ],
+  "module_files_added": [
+    "rotation.jar",
+    "rotation.sh",
+    "service.sh"
+  ],
+  "rotation_and_wake_separate_dex": true,
+  "activity_landscape_declarations_in_apk": 4,
+  "new_uses_permissions": [],
+  "root_permission_provider": "android.permission.STATUS_BAR_SERVICE + Binder caller UID 0",
+  "device_tested": false
+}
