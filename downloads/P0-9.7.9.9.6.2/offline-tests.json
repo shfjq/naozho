@@ -1,0 +1,93 @@
+{
+  "environment": "Robolectric API35 native graphics",
+  "device_testing": "not performed",
+  "suites": [
+    {
+      "suite": "com.naozho.clock.mode.RootClockStartThemeTest",
+      "tests": 1,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.ui.ClockRotationLifecycleTest",
+      "tests": 2,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.ui.AllPagesNavigationTest",
+      "tests": 1,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.ui.RegionPickerDialogTest",
+      "tests": 3,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.ui.OtherActivitiesLandscapeTest",
+      "tests": 5,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.ui.AppWindowRotationTest",
+      "tests": 4,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.mode.RetainedClockWindowTest",
+      "tests": 1,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.mode.ClockFrameHandoffTest",
+      "tests": 4,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.ui.ClockRotationTest",
+      "tests": 4,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.ui.AppExitNavigationTest",
+      "tests": 1,
+      "failures": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "com.naozho.clock.ui.TapExitCounterTest",
+      "tests": 5,
+      "failures": 0,
+      "skipped": 0
+    }
+  ],
+  "assertion_strengthening": "AllPagesNavigationTest re-run with focused time input and persisted city/weekdays/ramp assertions; passed",
+  "module_identity_assertions": 50,
+  "screenshots": {
+    "00-permission-setup": "授权设置",
+    "01-clock": "时钟",
+    "02-display-settings": "显示设置",
+    "03-weather-settings": "天气设置",
+    "04-provinces": "省份选择",
+    "05-cities": "城市选择",
+    "06-alarm-list": "闹铃列表",
+    "07-alarm-editor": "闹铃编辑",
+    "07b-alarm-editor-controls": "闹铃编辑下半部",
+    "08-delete-dialog": "删除闹铃确认",
+    "10-real-exit-dialog": "真实退出确认",
+    "11-ringing": "响铃",
+    "12-maintenance": "维护恢复",
+    "13-notification-settings": "通知设置",
+    "14-direct-boot": "Direct Boot钟面",
+    "15-app-notice": "应用内短提示（示例文案）"
+  },
+  "total_unique_tests": 31
+}
