@@ -1,0 +1,388 @@
+{
+  "suites": [
+    {
+      "suite": "com.naozho.clock.ui.NativeImeRotationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.mode.DesktopModeTest",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.ui.PermissionSetupStatusTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.mode.PowerReturnActivityTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.mode.HiddenEntryGestureTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.ui.ClockScreenshotTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.tools.HomePolicyReaderTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.mode.RootClockStartThemeTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.alarm.AlarmRepositoryTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.mode.OwnerProvisioningTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.alarm.AndroidAlarmSchedulerTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.mode.ConfirmedPowerReturnTest",
+      "tests": 26,
+      "failures": 10,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "wakePauseBetweenReservationAndFocusSurvivesReenable",
+        "protectedClockEntryUsesOnlyClockTaskAndLeavesCallerTaskIntact",
+        "commitOnlyReservesAndCannotIndependentlyBringClockToFront",
+        "incomingCallAndKeyguardLeaveAndroidInControl",
+        "clockProcessLossCanRecoverOnFreshWakeButPinnedOrAlreadyLockedCannot",
+        "wakeRevocationStopsReservedHandoffAndNoReplayAfterExit",
+        "drawnAndFocusedClockHoldsTouchesUntilRealPolicyReadback",
+        "productionRootProtocolReachesRealReceiverActivityAndLockReadback",
+        "fullWakeStartsOnceAndReadsBackClockFocusAndExactPolicy",
+        "maintenanceAfterFocusBeforeFirstClockDrawCannotLock"
+      ]
+    },
+    {
+      "suite": "com.naozho.clock.mode.ClockPolicyReceiverTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.alarm.AlarmRingControlsTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.weather.RegionCatalogTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.ui.ClockDisplayTest",
+      "tests": 7,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "authorizationContentScrollsAboveFixedButtonAtLargeFontAndDisplayScaling",
+        "updateTimestampFitsInsideTheDefaultSquareWithoutScrolling",
+        "compactSquareWithDoubleFontCanScrollToCardsWithoutTextOverflow",
+        "firstLaunchOffersPermissionsAndSkipsThePromptAfterContinuing"
+      ]
+    },
+    {
+      "suite": "com.naozho.clock.mode.DevelopmentClockHandoffTest",
+      "tests": 4,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "enabledClockLocksExitsAndRelocksThroughSeparateLauncherWithoutCredentials",
+        "foregroundLockSurvivesHomeFailureAndRelocksFromFreemeIcon"
+      ]
+    },
+    {
+      "suite": "com.naozho.clock.mode.WakePreviewWidgetTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.weather.WeatherRepositoryTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.display.ScreenControlsTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.mode.SystemCredentialGateTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.ui.ClockRotationLifecycleTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.weather.CityLocatorTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.ui.AllPagesNavigationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.ui.RegionPickerDialogTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.mode.WakePreviewLayoutTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.weather.LocationEvidenceTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.mode.ModeCredentialsTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.ui.OtherActivitiesLandscapeTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.ui.AppWindowRotationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.mode.RetainedClockWindowTest",
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "stoppedHotEntryCannotLockAndMaintenanceRevokesItsTicket",
+        "sameActivityReusesInertTreeButRequiresFreshDrawAndForegroundForLock"
+      ]
+    },
+    {
+      "suite": "com.naozho.clock.isolation.ClockIsolationTest",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.alarm.AlarmTimesTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.ClockLockScreenTest",
+      "tests": 4,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "firstUnlockResumesHomeWithoutChangingDesktopChoiceWhileUserStorageIsLocked"
+      ]
+    },
+    {
+      "suite": "com.naozho.clock.isolation.AndroidZenBackendTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.device.ClockSnapshotTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.weather.CityRedirectTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.mode.ClockFrameHandoffTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.ui.ClockRotationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.ui.AppExitNavigationTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.ui.TapExitCounterTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.mode.HomePolicyTransactionTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.display.DisplaySettingsTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": []
+    },
+    {
+      "suite": "com.naozho.clock.mode.DevelopmentModeTest",
+      "tests": 30,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "earlyArmedPrimaryHomeCanToggleDateWithoutUnlockOrStartingAnotherActivity"
+      ]
+    }
+  ],
+  "totals": {
+    "tests": 254,
+    "failures": 20,
+    "errors": 0,
+    "skipped": 0
+  }
+}

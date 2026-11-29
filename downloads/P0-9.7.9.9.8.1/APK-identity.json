@@ -1,0 +1,14 @@
+{
+  "packageName": "com.naozho.clock",
+  "versionName": "0.6.29-dev",
+  "gradleBaseVersionName": "0.6.29",
+  "versionCode": 44,
+  "bytes": 11639471,
+  "sha256": "746be48f94783c0a354e680fce25e681650686ccc334ce0dbc4161cf8b7f213c",
+  "certificateSha256": "801bc9dd5ea1144377f8e4520e1bb8bf6950e9e8d22733bba0465076df1c9578",
+  "v2_verified": true,
+  "same_certificate_as_43": true,
+  "device_install_tested": false,
+  "root_module_built": false,
+  "identity_table_modified": false
+}

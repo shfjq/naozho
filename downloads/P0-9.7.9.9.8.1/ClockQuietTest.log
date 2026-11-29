@@ -1,0 +1,102 @@
+PASS enter writes the pre-quiet backup
+PASS enter saves the backup exactly once
+PASS enter mutes stream 0
+PASS enter mutes stream 1
+PASS enter mutes stream 2
+PASS enter mutes stream 3
+PASS enter mutes stream 5
+PASS enter mutes stream 6
+PASS enter mutes stream 7
+PASS enter mutes stream 8
+PASS enter mutes stream 9
+PASS enter mutes stream 10
+PASS enter keeps STREAM_ALARM muted
+PASS enter does not zero the saved STREAM_ALARM index
+PASS backup keeps the original volume
+PASS enter pins captured devices to minimum
+PASS enter diagnostic is quiet=ON: quiet=ON boot=boot-A fresh=1 muted=10/10 fallback=0 dev=5 alarm=MUTED
+PASS second enter does not overwrite the original backup
+PASS second enter keeps the same snapshot object
+PASS original volume survives a second enter
+PASS second enter re-mutes STREAM_ALARM
+PASS exit deletes the backup after a verified restore
+PASS exit reports success: quiet=OFF restored=1 why=clock_end
+PASS exit restores stream 0 volume
+PASS exit restores stream 0 mute state
+PASS exit restores stream 1 volume
+PASS exit restores stream 1 mute state
+PASS exit restores stream 2 volume
+PASS exit restores stream 2 mute state
+PASS exit restores stream 3 volume
+PASS exit restores stream 3 mute state
+PASS exit restores stream 4 volume
+PASS exit restores stream 4 mute state
+PASS exit restores stream 5 volume
+PASS exit restores stream 5 mute state
+PASS exit restores stream 6 volume
+PASS exit restores stream 6 mute state
+PASS exit restores stream 7 volume
+PASS exit restores stream 7 mute state
+PASS exit restores stream 8 volume
+PASS exit restores stream 8 mute state
+PASS exit restores stream 9 volume
+PASS exit restores stream 9 mute state
+PASS exit restores stream 10 volume
+PASS exit restores stream 10 mute state
+PASS exit restores ringer mode
+PASS exit restores master mute
+PASS exit restores captured device volume
+PASS exit restores captured device volume group 2
+PASS fallback mute path mutes STREAM_MUSIC
+PASS diagnostic records fallback usage: quiet=ON boot=boot-A fresh=1 muted=10/10 fallback=10 dev=5 alarm=MUTED
+PASS no mute issue remains: quiet=ON boot=boot-A fresh=1 muted=10/10 fallback=10 dev=5 alarm=MUTED
+PASS alarm record parses
+PASS authorized with uid+usage+window+foreground
+PASS denied without the kiosk foreground flag
+PASS denied for a foreign uid
+PASS denied for a non-alarm usage
+PASS denied for a stopped playback
+PASS denied after the ten minute window
+PASS denied on a boot mismatch
+PASS denied without the clock app state file
+PASS record without session_id is rejected
+PASS tick authorizes the official alarm: alarm=AUTHORIZED reason=authorized playbacks=1 alarm=AUTHORIZED
+PASS authorized tick unmutes STREAM_ALARM
+PASS authorized tick restores the saved alarm volume
+PASS authorized tick keeps stream 0 muted
+PASS authorized tick keeps stream 1 muted
+PASS authorized tick keeps stream 2 muted
+PASS authorized tick keeps stream 3 muted
+PASS authorized tick keeps stream 5 muted
+PASS authorized tick keeps stream 6 muted
+PASS authorized tick keeps stream 7 muted
+PASS authorized tick keeps stream 8 muted
+PASS authorized tick keeps stream 9 muted
+PASS authorized tick keeps stream 10 muted
+PASS tick revokes when the playback ends: alarm=MUTED reason=no_playback playbacks=0 alarm=MUTED
+PASS revoked tick mutes STREAM_ALARM immediately
+PASS tick never deletes the backup
+PASS reconcile recognises a stale-boot backup: quiet=ON recovered=reboot muted=10/10 fallback=0 dev=5 alarm=MUTED
+PASS reconcile re-captures a fresh backup
+PASS fresh backup carries the current boot id
+PASS fresh backup captured current volumes, not stale ones
+PASS stale saved volume 3 is never written back on reconcile
+PASS quiet is re-applied after the reboot
+PASS stale ringer mode is not restored
+PASS exit reports the restore failure: FAIL restore_volume0 backup_kept why=clock_end
+PASS exit keeps the backup after a failed restore
+PASS the kept backup is still readable
+PASS a failed restore never discards the backup
+PASS state file round-trips boot id
+PASS state file round-trips captured_at
+PASS state file round-trips why
+PASS state file round-trips stream volume
+PASS state file round-trips stream mute
+PASS state file round-trips device snapshot
+PASS state file stores no device address
+PASS state file delete removes the backup
+PASS reconcile recovers a corrupt backup: quiet=ON recovered=corrupt muted=10/10 fallback=0 dev=5 alarm=MUTED
+PASS reconcile writes a fresh backup after corruption
+PASS recovered backup uses the current boot
+
+RESULT PASS checks=100

@@ -1,0 +1,98 @@
+PASS exact live Telecom empty call set
+PASS projection retains no call metadata
+PASS busy, ambiguous or incomplete Telecom record
+PASS projection retains no call metadata
+PASS busy, ambiguous or incomplete Telecom record
+PASS projection retains no call metadata
+PASS busy, ambiguous or incomplete Telecom record
+PASS projection retains no call metadata
+PASS busy, ambiguous or incomplete Telecom record
+PASS projection retains no call metadata
+PASS busy, ambiguous or incomplete Telecom record
+PASS projection retains no call metadata
+PASS busy, ambiguous or incomplete Telecom record
+PASS projection retains no call metadata
+PASS busy, ambiguous or incomplete Telecom record
+PASS projection retains no call metadata
+PASS busy, ambiguous or incomplete Telecom record
+PASS projection retains no call metadata
+PASS busy, ambiguous or incomplete Telecom record
+PASS missing role not a dialer identity
+PASS missing role not a dialer identity
+PASS missing role not a dialer identity
+PASS missing role not a dialer identity
+PASS missing role not a dialer identity
+PASS bound public settings deep link
+PASS reject unsafe or ambiguous shared settings host
+PASS reject unsafe or ambiguous shared settings host
+PASS reject unsafe or ambiguous shared settings host
+PASS reject unsafe or ambiguous shared settings host
+PASS connected non-emergency dialer page is ordinary
+PASS connected non-emergency dialer main page is ordinary
+PASS connected platform in-call surfaces are ordinary
+PASS unknown call policy gate
+PASS call state 0 blocks the dialer page
+PASS call state 1 blocks the dialer page
+PASS call state 2 blocks the dialer page
+PASS call state 3 blocks the dialer page
+PASS anonymous call policy blocks the dialer page
+PASS dialer page without a call readback
+PASS emergency dialer page stays protected
+PASS emergency code path inside a connected call
+PASS dialer settings route stays protected
+PASS dialer account route stays protected
+PASS platform credential page stays protected
+PASS clock package stays protected during a call
+PASS VoIP call activities pass as ordinary app pages
+PASS VoIP page with credential component stays protected
+PASS covered same-task splash and base form one foreground task
+PASS daily power parser remains conservative
+PASS unobscured interactive second Activity
+PASS splash sharing package in another task
+PASS splash sharing package but wrong uid
+PASS different uid-mapped package in same task
+PASS same-task credential component
+PASS secure covered activity
+PASS lockscreen capable covered activity
+PASS wrong token compared to per-window ActivityRecord
+PASS unbounded sibling
+PASS unknown popup in same task
+PASS missing token on the source of a group
+PASS real inert Android starting window may cover its own focused Activity
+PASS starting surface which can receive touch
+PASS starting window for a different ActivityRecord
+PASS starting window does not explain full obscuration
+PASS similar window title from unrelated activity token
+PASS OS-owned starting surface owner must be resolved by package manager
+PASS unrelated UID posing as a splash provider
+PASS system-server owned inert starting window
+PASS noncomponent window title validated from actual activity token
+PASS generic title without validated window token
+PASS trusted splash does not hide concurrent unrelated overlay
+PASS ordinary foreground uses actual task, owner and bounds
+PASS ordinary foreground uses actual task, owner and bounds
+PASS ordinary foreground uses actual task, owner and bounds
+PASS ordinary foreground uses actual task, owner and bounds
+PASS ordinary foreground uses actual task, owner and bounds
+PASS ordinary foreground uses actual task, owner and bounds
+PASS ordinary foreground uses actual task, owner and bounds
+PASS protected app window SECURE
+PASS protected app window SHOW_WHEN_LOCKED
+PASS protected app window DISMISS_KEYGUARD
+PASS protected app window TURN_SCREEN_ON
+PASS protected app window 0x00080000
+PASS protected app window 400000
+PASS INPUT_METHOD
+PASS NOTIFICATION_SHADE
+PASS SYSTEM_DIALOG
+PASS APPLICATION_OVERLAY
+PASS incomplete owner evidence
+PASS visible activity task mismatch
+PASS foreground changes between window and task samples
+PASS other user
+PASS other display
+PASS unknown dialer role
+PASS OEM dialer app with neutral name
+PASS platform credential UI
+PASS ambiguous settings fragment
+PASS last guard catches reopened same activity class in another task

@@ -1,0 +1,166 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :app
+Unable to initialize metrics, ensure /home/agent/.android is writable, details: /home/agent/.android/analytics.settings (Read-only file system)
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDevelopmentBuild UP-TO-DATE
+> Task :app:mergeDevelopmentNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:checkDevelopmentAarMetadata UP-TO-DATE
+> Task :app:generateDevelopmentResValues UP-TO-DATE
+> Task :app:mapDevelopmentSourceSetPaths UP-TO-DATE
+> Task :app:generateDevelopmentResources UP-TO-DATE
+> Task :app:mergeDevelopmentResources UP-TO-DATE
+> Task :app:packageDevelopmentResources UP-TO-DATE
+> Task :app:parseDevelopmentLocalResources UP-TO-DATE
+> Task :app:createDevelopmentCompatibleScreenManifests
+> Task :app:extractDeepLinksDevelopment UP-TO-DATE
+> Task :app:processDevelopmentMainManifest
+> Task :app:processDevelopmentManifest
+> Task :app:javaPreCompileDevelopment UP-TO-DATE
+> Task :app:mergeDevelopmentShaders UP-TO-DATE
+> Task :app:compileDevelopmentShaders NO-SOURCE
+> Task :app:generateDevelopmentAssets UP-TO-DATE
+> Task :app:mergeDevelopmentAssets UP-TO-DATE
+> Task :app:compressDevelopmentAssets UP-TO-DATE
+> Task :app:l8DexDesugarLibDevelopment UP-TO-DATE
+> Task :app:processDevelopmentManifestForPackage
+> Task :app:desugarDevelopmentFileDependencies UP-TO-DATE
+> Task :app:checkDevelopmentDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexDevelopment UP-TO-DATE
+> Task :app:mergeLibDexDevelopment UP-TO-DATE
+> Task :app:mergeDevelopmentJniLibFolders UP-TO-DATE
+> Task :app:mergeDevelopmentNativeLibs UP-TO-DATE
+> Task :app:stripDevelopmentDebugSymbols UP-TO-DATE
+> Task :app:validateSigningDevelopment UP-TO-DATE
+> Task :app:writeDevelopmentAppMetadata UP-TO-DATE
+> Task :app:writeDevelopmentSigningConfigVersions UP-TO-DATE
+> Task :app:preDevelopmentUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDevelopmentUnitTest UP-TO-DATE
+> Task :app:processDevelopmentResources
+> Task :app:packageDevelopmentUnitTestForUnitTest
+> Task :app:generateDevelopmentUnitTestConfig
+> Task :app:kspDevelopmentKotlin
+> Task :app:compileDevelopmentKotlin
+> Task :app:compileDevelopmentJavaWithJavac UP-TO-DATE
+> Task :app:dexBuilderDevelopment
+> Task :app:mergeDevelopmentGlobalSynthetics UP-TO-DATE
+> Task :app:processDevelopmentJavaRes UP-TO-DATE
+> Task :app:mergeDevelopmentJavaResource UP-TO-DATE
+> Task :app:bundleDevelopmentClassesToRuntimeJar
+> Task :app:bundleDevelopmentClassesToCompileJar
+> Task :app:mergeProjectDexDevelopment
+> Task :app:kspDevelopmentUnitTestKotlin
+> Task :app:packageDevelopment
+> Task :app:createDevelopmentApkListingFileRedirect
+> Task :app:assembleDevelopment
+
+> Task :app:compileDevelopmentUnitTestKotlin
+w: file:///tmp/naozho-9798-app/app/src/test/java/com/naozho/clock/display/ScreenControlsTest.kt:68:16 'fun setResolveInfosForIntent(p0: Intent!, p1: (Mutable)List<ResolveInfo!>!): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/test/java/com/naozho/clock/display/ScreenControlsTest.kt:71:16 'fun setResolveInfosForIntent(p0: Intent!, p1: (Mutable)List<ResolveInfo!>!): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/test/java/com/naozho/clock/display/ScreenControlsTest.kt:73:16 'fun setResolveInfosForIntent(p0: Intent!, p1: (Mutable)List<ResolveInfo!>!): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/test/java/com/naozho/clock/display/ScreenControlsTest.kt:75:16 'fun setResolveInfosForIntent(p0: Intent!, p1: (Mutable)List<ResolveInfo!>!): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/test/java/com/naozho/clock/ui/AppExitNavigationTest.kt:37:66 'fun setIsInteractive(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/test/java/com/naozho/clock/ui/ClockDisplayTest.kt:249:12 'fun setResolveInfosForIntent(p0: Intent!, p1: (Mutable)List<ResolveInfo!>!): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/test/java/com/naozho/clock/ui/ClockDisplayTest.kt:250:12 'fun setResolveInfosForIntent(p0: Intent!, p1: (Mutable)List<ResolveInfo!>!): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/ConfirmedPowerReturnTest.kt:47:66 'fun setIsInteractive(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/ConfirmedPowerReturnTest.kt:152:66 'fun setIsInteractive(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/DevelopmentModeTest.kt:902:60 'fun onBackPressed(): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/PowerReturnActivityTest.kt:33:66 'fun setIsInteractive(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/PowerReturnActivityTest.kt:95:66 'fun setIsInteractive(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/RetainedClockWindowTest.kt:58:66 'fun setIsInteractive(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/WakePreviewWidgetTest.kt:84:66 'fun setIsInteractive(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/WakePreviewWidgetTest.kt:91:66 'fun setIsInteractive(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/WakePreviewWidgetTest.kt:140:60 'field type: Int' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/WakePreviewWidgetTest.kt:141:89 'field operation: PendingIntent?' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/WakePreviewWidgetTest.kt:152:66 'fun setIsInteractive(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/WakePreviewWidgetTest.kt:181:66 'fun setIsInteractive(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/WakePreviewWidgetTest.kt:198:72 'field operation: PendingIntent?' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/WakePreviewWidgetTest.kt:202:44 'field operation: PendingIntent?' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/WakePreviewWidgetTest.kt:203:55 'field triggerAtTime: Long' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/WakePreviewWidgetTest.kt:208:58 'field operation: PendingIntent?' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/WakePreviewWidgetTest.kt:210:79 'field operation: PendingIntent?' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/WakePreviewWidgetTest.kt:286:39 'field operation: PendingIntent?' is deprecated. Deprecated in Java.
+w: file:///tmp/naozho-9798-app/app/src/testDevelopment/java/com/naozho/clock/mode/WakePreviewWidgetTest.kt:288:61 'field type: Int' is deprecated. Deprecated in Java.
+
+> Task :app:compileDevelopmentUnitTestJavaWithJavac UP-TO-DATE
+> Task :app:processDevelopmentUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDevelopmentUnitTest
+
+ClockLockScreenTest > firstUnlockResumesHomeWithoutChangingDesktopChoiceWhileUserStorageIsLocked FAILED
+    java.lang.AssertionError at ClockLockScreenTest.kt:54
+
+ConfirmedPowerReturnTest > wakePauseBetweenReservationAndFocusSurvivesReenable FAILED
+    java.lang.AssertionError at ConfirmedPowerReturnTest.kt:316
+
+ConfirmedPowerReturnTest > protectedClockEntryUsesOnlyClockTaskAndLeavesCallerTaskIntact FAILED
+    java.lang.AssertionError at ConfirmedPowerReturnTest.kt:79
+
+ConfirmedPowerReturnTest > commitOnlyReservesAndCannotIndependentlyBringClockToFront FAILED
+    java.lang.AssertionError at ConfirmedPowerReturnTest.kt:305
+
+ConfirmedPowerReturnTest > incomingCallAndKeyguardLeaveAndroidInControl FAILED
+    java.lang.AssertionError at ConfirmedPowerReturnTest.kt:611
+
+ConfirmedPowerReturnTest > clockProcessLossCanRecoverOnFreshWakeButPinnedOrAlreadyLockedCannot FAILED
+    java.lang.AssertionError at ConfirmedPowerReturnTest.kt:362
+
+ConfirmedPowerReturnTest > wakeRevocationStopsReservedHandoffAndNoReplayAfterExit FAILED
+    java.lang.AssertionError at ConfirmedPowerReturnTest.kt:340
+
+ConfirmedPowerReturnTest > drawnAndFocusedClockHoldsTouchesUntilRealPolicyReadback FAILED
+    java.lang.AssertionError at ConfirmedPowerReturnTest.kt:79
+
+ConfirmedPowerReturnTest > productionRootProtocolReachesRealReceiverActivityAndLockReadback FAILED
+    java.lang.AssertionError at ConfirmedPowerReturnTest.kt:79
+
+ConfirmedPowerReturnTest > fullWakeStartsOnceAndReadsBackClockFocusAndExactPolicy FAILED
+    java.lang.AssertionError at ConfirmedPowerReturnTest.kt:79
+
+ConfirmedPowerReturnTest > maintenanceAfterFocusBeforeFirstClockDrawCannotLock FAILED
+    java.lang.AssertionError at ConfirmedPowerReturnTest.kt:79
+
+DevelopmentClockHandoffTest > enabledClockLocksExitsAndRelocksThroughSeparateLauncherWithoutCredentials FAILED
+    java.lang.AssertionError at DevelopmentModeTest.kt:811
+
+DevelopmentClockHandoffTest > foregroundLockSurvivesHomeFailureAndRelocksFromFreemeIcon FAILED
+    java.lang.AssertionError at DevelopmentModeTest.kt:811
+
+DevelopmentModeTest > earlyArmedPrimaryHomeCanToggleDateWithoutUnlockOrStartingAnotherActivity FAILED
+    java.lang.ClassCastException at DevelopmentModeTest.kt:115
+
+RetainedClockWindowTest > stoppedHotEntryCannotLockAndMaintenanceRevokesItsTicket FAILED
+    java.lang.AssertionError at RetainedClockWindowTest.kt:86
+
+RetainedClockWindowTest > sameActivityReusesInertTreeButRequiresFreshDrawAndForegroundForLock FAILED
+    java.lang.AssertionError at RetainedClockWindowTest.kt:86
+
+ClockDisplayTest > authorizationContentScrollsAboveFixedButtonAtLargeFontAndDisplayScaling FAILED
+    java.lang.AssertionError at ClockDisplayTest.kt:226
+
+ClockDisplayTest > updateTimestampFitsInsideTheDefaultSquareWithoutScrolling FAILED
+    androidx.compose.ui.test.ComposeTimeoutException at ClockDisplayTest.kt:90
+
+ClockDisplayTest > compactSquareWithDoubleFontCanScrollToCardsWithoutTextOverflow FAILED
+    java.lang.AssertionError at ClockDisplayTest.kt:259
+
+ClockDisplayTest > firstLaunchOffersPermissionsAndSkipsThePromptAfterContinuing FAILED
+    org.junit.ComparisonFailure at ClockDisplayTest.kt:185
+
+254 tests completed, 20 failed
+
+> Task :app:testDevelopmentUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testDevelopmentUnitTest'.
+> There were failing tests. See the report at: file:///tmp/naozho-9798-app/app/build/reports/tests/testDevelopmentUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 3m 29s
+48 actionable tasks: 18 executed, 30 up-to-date

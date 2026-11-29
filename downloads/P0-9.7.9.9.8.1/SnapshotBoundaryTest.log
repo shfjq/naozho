@@ -1,0 +1,69 @@
+PASS format reconstruction only: reported boundary positions
+PASS private header-like trailing data excluded
+PASS legacy first-line heading
+PASS whole-line heading variant
+PASS whole-line heading variant
+PASS whole-line heading variant
+PASS valid prefix retained only as category
+PASS CRLF
+PASS missing heading
+PASS title substring insufficient
+PASS truncated snapshot
+PASS misordered delimiters
+PASS ambiguous repeated footer
+PASS concatenated command results
+PASS missing footer followed by another service section
+PASS new command banner before close
+PASS dumpsys timeout marker
+PASS command failure never classified
+PASS no current window section
+PASS empty last window
+PASS malformed adjacent window
+PASS visible window listed after summary
+PASS transient WMS section
+PASS transient WMS section before the first window
+PASS direct classifier keeps the transients distinct from truncation
+PASS transient WMS section
+PASS transient WMS section before the first window
+PASS direct classifier keeps the transients distinct from truncation
+PASS four rotation objects isolated
+PASS status bar without insets uses actual bounded frame
+PASS absolute base flag source line
+PASS base flags missing with rotation flags present
+PASS standalone adjacent base flag
+PASS outside line number
+PASS base plus adjacent flags ambiguous
+PASS after another record field is orphan
+PASS unclosed attributes veto
+PASS missing wallpaper flags recorded without borrowing
+PASS negative in prefixed snapshot NOTIFICATION_SHADE
+PASS negative in prefixed snapshot STATUS_BAR_SUB_PANEL
+PASS negative in prefixed snapshot INPUT_METHOD
+PASS negative in prefixed snapshot SYSTEM_DIALOG
+PASS negative in prefixed snapshot APPLICATION_ATTACHED_DIALOG
+PASS negative in prefixed snapshot KEYGUARD_DIALOG
+PASS negative in prefixed snapshot BASE_APPLICATION
+PASS negative in prefixed snapshot SYSTEM_ERROR
+PASS negative in prefixed snapshot SYSTEM_OVERLAY
+PASS covered foreground blocked
+PASS different focus token blocked
+PASS unknown same-type panel blocked
+PASS app subwindow before the focused window is trusted
+PASS app attached dialog is trusted
+PASS same window ActivityRecord and task are sufficient
+PASS wake return allows a verified app subwindow
+PASS unverified app-like subwindow stays denied
+PASS unverified app-like subwindow stays denied
+PASS unverified app-like subwindow stays denied
+PASS unverified app-like dialog stays denied
+PASS unverified app-like dialog stays denied
+PASS unverified app-like dialog stays denied
+PASS dialog from another ActivityRecord is denied
+PASS protected candidate APPLICATION_ABOVE_SUB_PANEL NOT_FOCUSABLE SECURE
+PASS protected candidate APPLICATION_ABOVE_SUB_PANEL NOT_FOCUSABLE SHOW_WHEN_LOCKED
+PASS protected candidate KEYGUARD_DIALOG NOT_FOCUSABLE
+PASS protected candidate SYSTEM_ERROR NOT_FOCUSABLE
+PASS missing focus token keeps the provisional deny
+PASS inactive candidate is not trusted
+App member JVM cases 67
+Snapshot boundary JVM cases 67

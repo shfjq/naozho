@@ -1,0 +1,2 @@
+androiddebugkey, Nov 22, 2026, PrivateKeyEntry, 
+Certificate fingerprint (SHA-256): 80:1B:C9:DD:5E:A1:14:43:77:F8:E4:52:0E:1B:B8:BF:69:50:E9:E8:D2:27:33:BB:A0:46:50:76:DF:1C:95:78
