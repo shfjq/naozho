@@ -1,0 +1,56 @@
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDevelopmentBuild UP-TO-DATE
+> Task :app:checkDevelopmentAarMetadata UP-TO-DATE
+> Task :app:generateDevelopmentResValues UP-TO-DATE
+> Task :app:mapDevelopmentSourceSetPaths UP-TO-DATE
+> Task :app:generateDevelopmentResources UP-TO-DATE
+> Task :app:mergeDevelopmentResources UP-TO-DATE
+> Task :app:packageDevelopmentResources UP-TO-DATE
+> Task :app:parseDevelopmentLocalResources UP-TO-DATE
+> Task :app:createDevelopmentCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDevelopment UP-TO-DATE
+> Task :app:processDevelopmentMainManifest UP-TO-DATE
+> Task :app:processDevelopmentManifest UP-TO-DATE
+> Task :app:processDevelopmentManifestForPackage UP-TO-DATE
+> Task :app:processDevelopmentResources UP-TO-DATE
+> Task :app:kspDevelopmentKotlin UP-TO-DATE
+> Task :app:compileDevelopmentKotlin UP-TO-DATE
+> Task :app:javaPreCompileDevelopment UP-TO-DATE
+> Task :app:compileDevelopmentJavaWithJavac UP-TO-DATE
+> Task :app:bundleDevelopmentClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleDevelopmentClassesToCompileJar UP-TO-DATE
+> Task :app:preDevelopmentUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDevelopmentUnitTest UP-TO-DATE
+> Task :app:mergeDevelopmentShaders UP-TO-DATE
+> Task :app:compileDevelopmentShaders NO-SOURCE
+> Task :app:generateDevelopmentAssets UP-TO-DATE
+> Task :app:mergeDevelopmentAssets UP-TO-DATE
+> Task :app:packageDevelopmentUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateDevelopmentUnitTestConfig UP-TO-DATE
+> Task :app:processDevelopmentJavaRes UP-TO-DATE
+> Task :app:kspDevelopmentUnitTestKotlin
+> Task :app:compileDevelopmentUnitTestKotlin
+> Task :app:compileDevelopmentUnitTestJavaWithJavac UP-TO-DATE
+> Task :app:processDevelopmentUnitTestJavaRes
+
+> Task :app:testDevelopmentUnitTest
+
+ClockPreviewBuildTest > showSurvivesImmediateQueueAndThenTimesOut FAILED
+    java.lang.AssertionError at ClockPreviewBuildTest.kt:42
+
+5 tests completed, 1 failed
+
+> Task :app:testDevelopmentUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testDevelopmentUnitTest'.
+> There were failing tests. See the report at: file:///tmp/naozho-9798-app/app/build/reports/tests/testDevelopmentUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 16s
+30 actionable tasks: 4 executed, 26 up-to-date

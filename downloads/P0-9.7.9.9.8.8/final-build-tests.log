@@ -1,0 +1,59 @@
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDevelopmentBuild UP-TO-DATE
+> Task :app:mergeDevelopmentNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:checkDevelopmentAarMetadata UP-TO-DATE
+> Task :app:generateDevelopmentResValues UP-TO-DATE
+> Task :app:mapDevelopmentSourceSetPaths UP-TO-DATE
+> Task :app:generateDevelopmentResources UP-TO-DATE
+> Task :app:mergeDevelopmentResources UP-TO-DATE
+> Task :app:packageDevelopmentResources UP-TO-DATE
+> Task :app:parseDevelopmentLocalResources UP-TO-DATE
+> Task :app:createDevelopmentCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDevelopment UP-TO-DATE
+> Task :app:processDevelopmentMainManifest
+> Task :app:processDevelopmentManifest
+> Task :app:javaPreCompileDevelopment UP-TO-DATE
+> Task :app:processDevelopmentManifestForPackage
+> Task :app:mergeDevelopmentShaders UP-TO-DATE
+> Task :app:compileDevelopmentShaders NO-SOURCE
+> Task :app:generateDevelopmentAssets UP-TO-DATE
+> Task :app:mergeDevelopmentAssets UP-TO-DATE
+> Task :app:compressDevelopmentAssets UP-TO-DATE
+> Task :app:l8DexDesugarLibDevelopment UP-TO-DATE
+> Task :app:desugarDevelopmentFileDependencies UP-TO-DATE
+> Task :app:checkDevelopmentDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexDevelopment UP-TO-DATE
+> Task :app:mergeLibDexDevelopment UP-TO-DATE
+> Task :app:mergeDevelopmentJniLibFolders UP-TO-DATE
+> Task :app:mergeDevelopmentNativeLibs UP-TO-DATE
+> Task :app:stripDevelopmentDebugSymbols UP-TO-DATE
+> Task :app:validateSigningDevelopment UP-TO-DATE
+> Task :app:writeDevelopmentAppMetadata UP-TO-DATE
+> Task :app:writeDevelopmentSigningConfigVersions UP-TO-DATE
+> Task :app:preDevelopmentUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDevelopmentUnitTest UP-TO-DATE
+> Task :app:processDevelopmentResources
+> Task :app:packageDevelopmentUnitTestForUnitTest
+> Task :app:generateDevelopmentUnitTestConfig
+> Task :app:kspDevelopmentKotlin
+> Task :app:compileDevelopmentKotlin
+> Task :app:compileDevelopmentJavaWithJavac UP-TO-DATE
+> Task :app:dexBuilderDevelopment
+> Task :app:mergeDevelopmentGlobalSynthetics UP-TO-DATE
+> Task :app:processDevelopmentJavaRes UP-TO-DATE
+> Task :app:mergeDevelopmentJavaResource UP-TO-DATE
+> Task :app:mergeProjectDexDevelopment
+> Task :app:bundleDevelopmentClassesToRuntimeJar
+> Task :app:bundleDevelopmentClassesToCompileJar
+> Task :app:packageDevelopment
+> Task :app:createDevelopmentApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleDevelopment
+> Task :app:kspDevelopmentUnitTestKotlin
+> Task :app:compileDevelopmentUnitTestKotlin
+> Task :app:compileDevelopmentUnitTestJavaWithJavac UP-TO-DATE
+> Task :app:processDevelopmentUnitTestJavaRes UP-TO-DATE
+> Task :app:testDevelopmentUnitTest
+
+BUILD SUCCESSFUL in 28s
+48 actionable tasks: 16 executed, 32 up-to-date

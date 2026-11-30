@@ -1,0 +1,3 @@
+app/build.gradle.kts
+app/src/main/AndroidManifest.xml
+app/src/main/java/com/naozho/clock/preview/ClockPreviewReceiver.kt

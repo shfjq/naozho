@@ -1,0 +1,13 @@
+{
+  "package": "com.naozho.clock",
+  "versionName": "0.6.31-dev",
+  "versionCode": 46,
+  "bytes": 11675619,
+  "sha256": "4230920d8ba7b451174ed85582ffb49c1e80298193165a9f6d3a54c9ee9fd297",
+  "signer_sha256": "801bc9dd5ea1144377f8e4520e1bb8bf6950e9e8d22733bba0465076df1c9578",
+  "v2_verified": true,
+  "tests": 6,
+  "failures": 0,
+  "root_modified": false,
+  "phone_tested": false
+}
